@@ -17,3 +17,6 @@ dependency-reduced-pom.xml
 .DS_Store
 *.log
 !samples/*.log
+
+# Lab runtime logs
+lab/output/*.log
