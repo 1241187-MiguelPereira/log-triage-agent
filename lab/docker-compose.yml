@@ -43,6 +43,21 @@ services:
       isp_net:
         ipv4_address: 172.28.1.10
 
+  client-test-2:
+    build: ./client
+    image: ssh-lab-client
+    container_name: lab-client-2
+    cap_add:
+      - NET_ADMIN
+    depends_on:
+      - nat-router
+      - victim
+    command: >
+      sh -c "ip route add 172.28.2.0/24 via 172.28.1.254 &&
+             sleep infinity"
+    networks:
+      isp_net:
+        ipv4_address: 172.28.1.11
 networks:
   isp_net:
     driver: bridge
