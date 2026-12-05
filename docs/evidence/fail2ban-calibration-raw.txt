@@ -1,0 +1,128 @@
+debconf: delaying package configuration, since apt-utils is not installed
+Fail2Ban v1.0.2
+bantime  = 10m
+findtime  = 10m
+maxretry = 5
+backend = auto
+mode = normal
+[sshd]
+
+# To use more aggressive sshd modes set filter parameter "mode" in jail.local:
+# normal (default), ddos, extra or aggressive (combines all).
+# See "tests/files/logs/sshd" or "filter.d/sshd.conf" for usage example and details.
+#mode   = normal
+port    = ssh
+logpath = %(sshd_log)s
+backend = %(sshd_backend)s
+
+
+[dropbear]
+==> /etc/fail2ban/jail.d/defaults-debian.conf <==
+[sshd]
+enabled = true
+
+==> /etc/fail2ban/paths-debian.conf <==
+# Debian
+
+[INCLUDES]
+
+before = paths-common.conf
+
+after  = paths-overrides.local
+
+
+[DEFAULT]
+
+syslog_mail = /var/log/mail.log
+
+# control the `mail.warn` setting, see `/etc/rsyslog.d/50-default.conf` (if commented `mail.*` wins).
+# syslog_mail_warn = /var/log/mail.warn
+syslog_mail_warn = %(syslog_mail)s
+
+syslog_user  =  /var/log/user.log
+
+syslog_ftp = /var/log/syslog
+
+syslog_daemon =  /var/log/daemon.log
+
+exim_main_log = /var/log/exim4/mainlog
+
+# was in debian squeezy but not in wheezy
+# /etc/proftpd/proftpd.conf (SystemLog)
+proftpd_log = /var/log/proftpd/proftpd.log
+
+roundcube_errors_log = /var/log/roundcube/errors.log
+
+Running tests
+=============
+
+Use   failregex filter file : sshd, basedir: /etc/fail2ban
+Use         maxlines : 1
+Use      datepattern : {^LN-BEG} : Default Detectors
+Use         log file : /logs/lab-auth-29lines.log
+Use         encoding : utf-8
+
+
+Results
+=======
+
+Prefregex: 30 total
+|  ^(?P<mlfid>(?:\[\])?\s*(?:<[^.]+\.[^.]+>\s+)?(?:\S+\s+)?(?:kernel:\s?\[ *\d+\.\d+\]:?\s+)?(?:@vserver_\S+\s+)?(?:(?:(?:\[\d+\])?:\s+[\[\(]?sshd(?:\(\S+\))?[\]\)]?:?|[\[\(]?sshd(?:\(\S+\))?[\]\)]?:?(?:\[\d+\])?:?)\s+)?(?:\[ID \d+ \S+\]\s+)?)(?:(?:error|fatal): (?:PAM: )?)?(?P<content>.+)$
+`-
+
+Failregex: 18 total
+|-  #) [# of hits] regular expression
+|   4) [5] ^Failed (?:<F-NOFAIL>publickey</F-NOFAIL>|\S+) for (?P<cond_inv>invalid user )?<F-USER>(?P<cond_user>\S+)|(?(cond_inv)(?:(?! from ).)*?|[^:]+)</F-USER> from <HOST>(?: (?:port \d+|on \S+)){0,2}(?: ssh\d*)?(?(cond_user): |(?:(?:(?! from ).)*)$)
+|   6) [1] ^[iI](?:llegal|nvalid) user <F-USER>.*?</F-USER> from <HOST>(?: (?:port \d+|on \S+|\[preauth\])){0,3}\s*$
+|  14) [5] ^<F-NOFAIL>pam_[a-z]+\(sshd:auth\):\s+authentication failure;</F-NOFAIL>(?:\s+(?:(?:logname|e?uid|tty)=\S*)){0,4}\s+ruser=<F-ALT_USER>\S*</F-ALT_USER>\s+rhost=<HOST>(?:\s+user=<F-USER>\S*</F-USER>)?(?: (?:port \d+|on \S+|\[preauth\])){0,3}\s*$
+|  19) [1] ^<F-NOFAIL>Received <F-MLFFORGET>disconnect</F-MLFFORGET></F-NOFAIL> from <HOST>(?: (?:port \d+|on \S+)){0,2}:\s*11:
+|  20) [5] ^<F-NOFAIL><F-MLFFORGET>(Connection (?:closed|reset)|Disconnected)</F-MLFFORGET></F-NOFAIL> (?:by|from)(?: (?:invalid|authenticating) user <F-USER>\S+|.*?</F-USER>)? <HOST>(?:(?: (?:port \d+|on \S+|\[preauth\])){0,3}\s*|\s*)$
+|  21) [1] ^<F-MLFFORGET><F-MLFGAINED>Accepted \w+</F-MLFGAINED></F-MLFFORGET> for <F-USER>\S+</F-USER> from <HOST>(?:\s|$)
+`-
+
+Ignoreregex: 0 total
+
+Date template hits:
+|- [# of hits] date format
+|  [30] {^LN-BEG}ExYear(?P<_sep>[-/.])Month(?P=_sep)Day(?:T|  ?)24hour:Minute:Second(?:[.,]Microseconds)?(?:\s*Zone offset)?
+`-
+
+Lines: 30 lines, 12 ignored, 6 matched, 12 missed
+[processed in 0.00 sec]
+
+|- Matched line(s):
+|  2026-12-03T22:05:09.963464+00:00 victim sshd[11]: Failed password for miguel from 172.28.2.254 port 39276 ssh2
+|  2026-12-04T11:41:02.931170+00:00 victim sshd[23]: Invalid user admin from 172.28.2.254 port 35718
+|  2026-12-04T11:41:05.205095+00:00 victim sshd[23]: Failed password for invalid user admin from 172.28.2.254 port 35718 ssh2
+|  2026-12-04T11:41:34.325564+00:00 victim sshd[33]: Failed password for miguel from 172.28.2.254 port 41650 ssh2
+|  2026-12-04T11:41:59.186871+00:00 victim sshd[35]: Failed password for miguel from 172.28.2.254 port 46110 ssh2
+|  2026-12-04T11:41:59.190248+00:00 victim sshd[36]: Failed password for miguel from 172.28.2.254 port 52720 ssh2
+`-
+|- Ignored line(s):
+|  2026-12-03T22:05:08.037841+00:00 victim sshd[11]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=172.28.2.254  user=miguel
+|  2026-12-03T22:05:11.359351+00:00 victim sshd[11]: Connection closed by authenticating user miguel 172.28.2.254 port 39276 [preauth]
+|  2026-12-04T11:41:02.944122+00:00 victim sshd[23]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=172.28.2.254
+|  2026-12-04T11:41:06.650319+00:00 victim sshd[23]: Connection closed by invalid user admin 172.28.2.254 port 35718 [preauth]
+|  2026-12-04T11:41:20.228662+00:00 victim sshd[25]: Accepted password for miguel from 172.28.2.254 port 38328 ssh2
+|  2026-12-04T11:41:20.298885+00:00 victim sshd[31]: Received disconnect from 172.28.2.254 port 38328:11: disconnected by user
+|  2026-12-04T11:41:32.280263+00:00 victim sshd[33]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=172.28.2.254  user=miguel
+|  2026-12-04T11:41:34.466508+00:00 victim sshd[33]: Connection closed by authenticating user miguel 172.28.2.254 port 41650 [preauth]
+|  2026-12-04T11:41:56.844943+00:00 victim sshd[35]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=172.28.2.254  user=miguel
+|  2026-12-04T11:41:56.849277+00:00 victim sshd[36]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=172.28.2.254  user=miguel
+|  2026-12-04T11:42:01.265940+00:00 victim sshd[35]: Connection closed by authenticating user miguel 172.28.2.254 port 46110 [preauth]
+|  2026-12-04T11:42:01.267915+00:00 victim sshd[36]: Connection closed by authenticating user miguel 172.28.2.254 port 52720 [preauth]
+`-
+|- Missed line(s):
+|  2026-12-03T20:53:29.918777+00:00 victim sshd[1]: Server listening on 0.0.0.0 port 22.
+|  2026-12-03T20:53:29.918819+00:00 victim sshd[1]: Server listening on :: port 22.
+|  2026-12-03T22:12:24.842234+00:00 victim sshd[1]: Received signal 15; terminating.
+|  2026-12-04T11:33:41.115317+00:00 victim sshd[1]: Server listening on 0.0.0.0 port 22.
+|  2026-12-04T11:33:41.115355+00:00 victim sshd[1]: Server listening on :: port 22.
+|  2026-12-04T11:41:02.944013+00:00 victim sshd[23]: pam_unix(sshd:auth): check pass; user unknown
+|  2026-12-04T11:41:20.231366+00:00 victim sshd[25]: pam_unix(sshd:session): session opened for user miguel(uid=1000) by (uid=0)
+|  2026-12-04T11:41:20.245184+00:00 victim sshd[25]: pam_env(sshd:session): deprecated reading of user environment enabled
+|  2026-12-04T11:41:20.245228+00:00 victim sshd[25]: pam_env(sshd:session): Unable to open env file: /etc/default/locale: No such file or directory
+|  2026-12-04T11:41:20.299157+00:00 victim sshd[31]: Disconnected from user miguel 172.28.2.254 port 38328
+|  2026-12-04T11:41:20.299935+00:00 victim sshd[25]: pam_unix(sshd:session): session closed for user miguel
+|  2026-12-04T11:51:35.987602+00:00 victim sshd[1]: Received signal 15; terminating.
+`-

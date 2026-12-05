@@ -1,0 +1,5 @@
+usepam yes
+logingracetime 120
+maxauthtries 6
+pubkeyauthentication yes
+passwordauthentication yes
