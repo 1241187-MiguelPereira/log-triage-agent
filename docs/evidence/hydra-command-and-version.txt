@@ -1,0 +1,12 @@
+=== Hydra package and binary version ===
+hydra: fast network logon cracker with support for many different services
+hydra: https://github.com/vanhauser-thc/thc-hydra
+hydra: 1396 KiB
+Hydra v9.5 (c) 2023 by van Hauser/THC & David Maciejak - Please do not use in military or secret service organizations, or for illegal purposes (this is non-binding, these *** ignore laws and ethics anyway).
+
+
+=== Exact commands executed for samples/lab-hydra-calibration.log ===
+printf "wrong1\nwrong2\nwrong3\nwrong4\nwrong5\nwrong6\nwrong7\n" > /tmp/p7.txt
+printf "bad1\nbad2\nbad3\n" > /tmp/p3.txt
+hydra -I -l miguel -P /tmp/p7.txt -t 1 -f ssh://172.28.2.10
+hydra -I -l ghostuser -P /tmp/p3.txt -t 1 -f ssh://172.28.2.10

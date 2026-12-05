@@ -1,0 +1,79 @@
+debconf: delaying package configuration, since apt-utils is not installed
+
+Running tests
+=============
+
+Use   failregex filter file : sshd, basedir: /etc/fail2ban
+Use         maxlines : 1
+Use      datepattern : {^LN-BEG} : Default Detectors
+Use         log file : /logs/lab-hydra-calibration.log
+Use         encoding : utf-8
+
+
+Results
+=======
+
+Prefregex: 34 total
+|  ^(?P<mlfid>(?:\[\])?\s*(?:<[^.]+\.[^.]+>\s+)?(?:\S+\s+)?(?:kernel:\s?\[ *\d+\.\d+\]:?\s+)?(?:@vserver_\S+\s+)?(?:(?:(?:\[\d+\])?:\s+[\[\(]?sshd(?:\(\S+\))?[\]\)]?:?|[\[\(]?sshd(?:\(\S+\))?[\]\)]?:?(?:\[\d+\])?:?)\s+)?(?:\[ID \d+ \S+\]\s+)?)(?:(?:error|fatal): (?:PAM: )?)?(?P<content>.+)$
+`-
+
+Failregex: 23 total
+|-  #) [# of hits] regular expression
+|   4) [11] ^Failed (?:<F-NOFAIL>publickey</F-NOFAIL>|\S+) for (?P<cond_inv>invalid user )?<F-USER>(?P<cond_user>\S+)|(?(cond_inv)(?:(?! from ).)*?|[^:]+)</F-USER> from <HOST>(?: (?:port \d+|on \S+)){0,2}(?: ssh\d*)?(?(cond_user): |(?:(?:(?! from ).)*)$)
+|   6) [2] ^[iI](?:llegal|nvalid) user <F-USER>.*?</F-USER> from <HOST>(?: (?:port \d+|on \S+|\[preauth\])){0,3}\s*$
+|  14) [3] ^<F-NOFAIL>pam_[a-z]+\(sshd:auth\):\s+authentication failure;</F-NOFAIL>(?:\s+(?:(?:logname|e?uid|tty)=\S*)){0,4}\s+ruser=<F-ALT_USER>\S*</F-ALT_USER>\s+rhost=<HOST>(?:\s+user=<F-USER>\S*</F-USER>)?(?: (?:port \d+|on \S+|\[preauth\])){0,3}\s*$
+|  15) [1] ^maximum authentication attempts exceeded for <F-USER>.*</F-USER> from <HOST>(?: (?:port \d+|on \S+)){0,2}(?: ssh\d*)?(?: (?:port \d+|on \S+|\[preauth\])){0,3}\s*$
+|  19) [2] ^<F-NOFAIL>Received <F-MLFFORGET>disconnect</F-MLFFORGET></F-NOFAIL> from <HOST>(?: (?:port \d+|on \S+)){0,2}:\s*11:
+|  20) [4] ^<F-NOFAIL><F-MLFFORGET>(Connection (?:closed|reset)|Disconnected)</F-MLFFORGET></F-NOFAIL> (?:by|from)(?: (?:invalid|authenticating) user <F-USER>\S+|.*?</F-USER>)? <HOST>(?:(?: (?:port \d+|on \S+|\[preauth\])){0,3}\s*|\s*)$
+`-
+
+Ignoreregex: 0 total
+
+Date template hits:
+|- [# of hits] date format
+|  [34] {^LN-BEG}ExYear(?P<_sep>[-/.])Month(?P=_sep)Day(?:T|  ?)24hour:Minute:Second(?:[.,]Microseconds)?(?:\s*Zone offset)?
+`-
+
+Lines: 34 lines, 9 ignored, 14 matched, 11 missed
+[processed in 0.00 sec]
+
+|- Matched line(s):
+|  2026-12-05T12:36:46.088099+00:00 victim sshd[13]: Failed password for miguel from 172.28.2.254 port 36812 ssh2
+|  2026-12-05T12:36:49.920688+00:00 victim sshd[13]: Failed password for miguel from 172.28.2.254 port 36812 ssh2
+|  2026-12-05T12:36:53.108108+00:00 victim sshd[13]: Failed password for miguel from 172.28.2.254 port 36812 ssh2
+|  2026-12-05T12:36:57.128584+00:00 victim sshd[13]: Failed password for miguel from 172.28.2.254 port 36812 ssh2
+|  2026-12-05T12:37:01.295048+00:00 victim sshd[13]: Failed password for miguel from 172.28.2.254 port 36812 ssh2
+|  2026-12-05T12:37:03.804203+00:00 victim sshd[13]: Failed password for miguel from 172.28.2.254 port 36812 ssh2
+|  2026-12-05T12:37:05.954369+00:00 victim sshd[13]: error: maximum authentication attempts exceeded for miguel from 172.28.2.254 port 36812 ssh2 [preauth]
+|  2026-12-05T12:37:35.972991+00:00 victim sshd[15]: Failed password for miguel from 172.28.2.254 port 38708 ssh2
+|  2026-12-05T12:37:40.473454+00:00 victim sshd[15]: Failed password for miguel from 172.28.2.254 port 38708 ssh2
+|  2026-12-05T12:37:42.689778+00:00 victim sshd[17]: Invalid user ghostuser from 172.28.2.254 port 47058
+|  2026-12-05T12:37:42.979958+00:00 victim sshd[19]: Invalid user ghostuser from 172.28.2.254 port 47068
+|  2026-12-05T12:37:44.893030+00:00 victim sshd[19]: Failed password for invalid user ghostuser from 172.28.2.254 port 47068 ssh2
+|  2026-12-05T12:37:47.207052+00:00 victim sshd[19]: Failed password for invalid user ghostuser from 172.28.2.254 port 47068 ssh2
+|  2026-12-05T12:37:49.380793+00:00 victim sshd[19]: Failed password for invalid user ghostuser from 172.28.2.254 port 47068 ssh2
+`-
+|- Ignored line(s):
+|  2026-12-05T12:36:43.280174+00:00 victim sshd[11]: Received disconnect from 172.28.2.254 port 36808:11: Bye Bye [preauth]
+|  2026-12-05T12:36:43.280216+00:00 victim sshd[11]: Disconnected from authenticating user miguel 172.28.2.254 port 36808 [preauth]
+|  2026-12-05T12:36:43.616897+00:00 victim sshd[13]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=172.28.2.254  user=miguel
+|  2026-12-05T12:37:33.637336+00:00 victim sshd[15]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=172.28.2.254  user=miguel
+|  2026-12-05T12:37:42.542607+00:00 victim sshd[15]: Connection closed by authenticating user miguel 172.28.2.254 port 38708 [preauth]
+|  2026-12-05T12:37:42.698050+00:00 victim sshd[17]: Received disconnect from 172.28.2.254 port 47058:11: Bye Bye [preauth]
+|  2026-12-05T12:37:42.698080+00:00 victim sshd[17]: Disconnected from invalid user ghostuser 172.28.2.254 port 47058 [preauth]
+|  2026-12-05T12:37:42.988920+00:00 victim sshd[19]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=172.28.2.254
+|  2026-12-05T12:37:49.692026+00:00 victim sshd[19]: Connection closed by invalid user ghostuser 172.28.2.254 port 47068 [preauth]
+`-
+|- Missed line(s):
+|  2026-12-05T12:36:20.254493+00:00 victim sshd[1]: Server listening on 0.0.0.0 port 22.
+|  2026-12-05T12:36:20.254537+00:00 victim sshd[1]: Server listening on :: port 22.
+|  2026-12-05T12:37:05.954420+00:00 victim sshd[13]: Disconnecting authenticating user miguel 172.28.2.254 port 36812: Too many authentication failures [preauth]
+|  2026-12-05T12:37:05.955426+00:00 victim sshd[13]: PAM 5 more authentication failures; logname= uid=0 euid=0 tty=ssh ruser= rhost=172.28.2.254  user=miguel
+|  2026-12-05T12:37:05.955435+00:00 victim sshd[13]: PAM service(sshd) ignoring max retries; 6 > 3
+|  2026-12-05T12:37:42.543890+00:00 victim sshd[15]: PAM 1 more authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=172.28.2.254  user=miguel
+|  2026-12-05T12:37:42.988872+00:00 victim sshd[19]: pam_unix(sshd:auth): check pass; user unknown
+|  2026-12-05T12:37:45.222770+00:00 victim sshd[19]: pam_unix(sshd:auth): check pass; user unknown
+|  2026-12-05T12:37:47.456678+00:00 victim sshd[19]: pam_unix(sshd:auth): check pass; user unknown
+|  2026-12-05T12:37:49.692707+00:00 victim sshd[19]: PAM 2 more authentication failures; logname= uid=0 euid=0 tty=ssh ruser= rhost=172.28.2.254
+|  2026-12-05T12:38:23.273096+00:00 victim sshd[1]: Received signal 15; terminating.
+`-
