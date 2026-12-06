@@ -11,3 +11,8 @@ printf "wrong1\nwrong2\nwrong3\nwrong4\nwrong5\nwrong6\nwrong7\n" > /tmp/p7.txt
 printf "bad1\nbad2\nbad3\n" > /tmp/p3.txt
 hydra -I -l miguel -P /tmp/p7.txt -t 1 -f ssh://172.28.2.10
 hydra -I -l ghostuser -P /tmp/p3.txt -t 1 -f ssh://172.28.2.10
+
+=== Exact command executed for samples/lab-root-calibration.log ===
+# Date (UTC): 2026-12-06T11:40:03Z
+printf "rootpass1\nrootpass2\n" > /tmp/proot.txt
+hydra -I -l root -P /tmp/proot.txt -t 1 -f ssh://172.28.2.10

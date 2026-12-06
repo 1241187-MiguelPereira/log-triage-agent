@@ -1,5 +1,5 @@
-# Command: fail2ban-regex /logs/lab-auth-29lines.log sshd (Debian bookworm-slim, Fail2Ban v1.0.2 defaults)
-# Date (UTC): 2026-12-06T11:23:42Z
+# Command: sudo docker run --rm -e DEBIAN_FRONTEND=noninteractive -v "$PWD/samples:/logs:ro,z" debian:bookworm-slim sh -c 'apt-get update -qq >/dev/null && apt-get install -y -qq --no-install-recommends fail2ban >/dev/null 2>&1 && fail2ban-regex --print-all-matched --print-all-missed /logs/lab-auth-29lines.log sshd'
+# Date (UTC): 2026-12-06T11:41:18Z
 
 Running tests
 =============
@@ -38,6 +38,14 @@ Date template hits:
 Lines: 30 lines, 12 ignored, 6 matched, 12 missed
 [processed in 0.00 sec]
 
+|- Matched line(s):
+|  2026-12-03T22:05:09.963464+00:00 victim sshd[11]: Failed password for miguel from 172.28.2.254 port 39276 ssh2
+|  2026-12-04T11:41:02.931170+00:00 victim sshd[23]: Invalid user admin from 172.28.2.254 port 35718
+|  2026-12-04T11:41:05.205095+00:00 victim sshd[23]: Failed password for invalid user admin from 172.28.2.254 port 35718 ssh2
+|  2026-12-04T11:41:34.325564+00:00 victim sshd[33]: Failed password for miguel from 172.28.2.254 port 41650 ssh2
+|  2026-12-04T11:41:59.186871+00:00 victim sshd[35]: Failed password for miguel from 172.28.2.254 port 46110 ssh2
+|  2026-12-04T11:41:59.190248+00:00 victim sshd[36]: Failed password for miguel from 172.28.2.254 port 52720 ssh2
+`-
 |- Ignored line(s):
 |  2026-12-03T22:05:08.037841+00:00 victim sshd[11]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=172.28.2.254  user=miguel
 |  2026-12-03T22:05:11.359351+00:00 victim sshd[11]: Connection closed by authenticating user miguel 172.28.2.254 port 39276 [preauth]

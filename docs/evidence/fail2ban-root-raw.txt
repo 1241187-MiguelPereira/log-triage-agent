@@ -1,0 +1,51 @@
+# Command: sudo docker run --rm -e DEBIAN_FRONTEND=noninteractive -v "$PWD/samples:/logs:ro,z" debian:bookworm-slim sh -c 'apt-get update -qq >/dev/null && apt-get install -y -qq --no-install-recommends fail2ban >/dev/null 2>&1 && fail2ban-regex --print-all-matched --print-all-missed /logs/lab-root-calibration.log sshd'
+# Date (UTC): 2026-12-06T11:40:09Z
+
+Running tests
+=============
+
+Use   failregex filter file : sshd, basedir: /etc/fail2ban
+Use         maxlines : 1
+Use      datepattern : {^LN-BEG} : Default Detectors
+Use         log file : /logs/lab-root-calibration.log
+Use         encoding : utf-8
+
+
+Results
+=======
+
+Prefregex: 7 total
+|  ^(?P<mlfid>(?:\[\])?\s*(?:<[^.]+\.[^.]+>\s+)?(?:\S+\s+)?(?:kernel:\s?\[ *\d+\.\d+\]:?\s+)?(?:@vserver_\S+\s+)?(?:(?:(?:\[\d+\])?:\s+[\[\(]?sshd(?:\(\S+\))?[\]\)]?:?|[\[\(]?sshd(?:\(\S+\))?[\]\)]?:?(?:\[\d+\])?:?)\s+)?(?:\[ID \d+ \S+\]\s+)?)(?:(?:error|fatal): (?:PAM: )?)?(?P<content>.+)$
+`-
+
+Failregex: 6 total
+|-  #) [# of hits] regular expression
+|   4) [2] ^Failed (?:<F-NOFAIL>publickey</F-NOFAIL>|\S+) for (?P<cond_inv>invalid user )?<F-USER>(?P<cond_user>\S+)|(?(cond_inv)(?:(?! from ).)*?|[^:]+)</F-USER> from <HOST>(?: (?:port \d+|on \S+)){0,2}(?: ssh\d*)?(?(cond_user): |(?:(?:(?! from ).)*)$)
+|  14) [1] ^<F-NOFAIL>pam_[a-z]+\(sshd:auth\):\s+authentication failure;</F-NOFAIL>(?:\s+(?:(?:logname|e?uid|tty)=\S*)){0,4}\s+ruser=<F-ALT_USER>\S*</F-ALT_USER>\s+rhost=<HOST>(?:\s+user=<F-USER>\S*</F-USER>)?(?: (?:port \d+|on \S+|\[preauth\])){0,3}\s*$
+|  19) [1] ^<F-NOFAIL>Received <F-MLFFORGET>disconnect</F-MLFFORGET></F-NOFAIL> from <HOST>(?: (?:port \d+|on \S+)){0,2}:\s*11:
+|  20) [2] ^<F-NOFAIL><F-MLFFORGET>(Connection (?:closed|reset)|Disconnected)</F-MLFFORGET></F-NOFAIL> (?:by|from)(?: (?:invalid|authenticating) user <F-USER>\S+|.*?</F-USER>)? <HOST>(?:(?: (?:port \d+|on \S+|\[preauth\])){0,3}\s*|\s*)$
+`-
+
+Ignoreregex: 0 total
+
+Date template hits:
+|- [# of hits] date format
+|  [7] {^LN-BEG}ExYear(?P<_sep>[-/.])Month(?P=_sep)Day(?:T|  ?)24hour:Minute:Second(?:[.,]Microseconds)?(?:\s*Zone offset)?
+`-
+
+Lines: 7 lines, 4 ignored, 2 matched, 1 missed
+[processed in 0.00 sec]
+
+|- Matched line(s):
+|  2026-12-06T11:34:51.230965+00:00 victim sshd[13]: Failed password for root from 172.28.2.254 port 55204 ssh2
+|  2026-12-06T11:34:53.220551+00:00 victim sshd[13]: Failed password for root from 172.28.2.254 port 55204 ssh2
+`-
+|- Ignored line(s):
+|  2026-12-06T11:34:49.130034+00:00 victim sshd[11]: Received disconnect from 172.28.2.254 port 55190:11: Bye Bye [preauth]
+|  2026-12-06T11:34:49.130088+00:00 victim sshd[11]: Disconnected from authenticating user root 172.28.2.254 port 55190 [preauth]
+|  2026-12-06T11:34:49.411988+00:00 victim sshd[13]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=172.28.2.254  user=root
+|  2026-12-06T11:34:53.512288+00:00 victim sshd[13]: Connection closed by authenticating user root 172.28.2.254 port 55204 [preauth]
+`-
+|- Missed line(s):
+|  2026-12-06T11:34:53.512988+00:00 victim sshd[13]: PAM 1 more authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=172.28.2.254  user=root
+`-
