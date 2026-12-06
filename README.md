@@ -8,7 +8,7 @@ SSH log triage tool: deterministic detection (brute force, user enumeration, roo
 
 ```bash
 mvn verify                                   # compile, test, coverage
-java -jar target/log-triage-agent.jar samples/auth.sample.log
+java -jar target/log-triage-agent.jar samples/lab-auth-29lines.log
 ```
 ## CGNAT Lab Environment
 

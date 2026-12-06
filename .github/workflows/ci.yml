@@ -16,4 +16,4 @@ jobs:
           java-version: '21'
           cache: maven
       - run: mvn -B verify
-      - run: java -jar target/log-triage-agent.jar samples/auth.sample.log
+      - run: java -jar target/log-triage-agent.jar samples/lab-auth-29lines.log
