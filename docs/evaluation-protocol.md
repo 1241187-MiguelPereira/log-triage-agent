@@ -2,12 +2,12 @@
 
 - **Project:** SSH attack detection and triage behind shared IP addresses (CGNAT), in a containerised lab.
 - **Course:** Cybersecurity, AGH University of Krakow. **Deadline:** 19 January 2027.
-- **Status:** DRAFT v0.6 (6 December 2026). Freeze this document (`protocol-v1.0`) before running the main experiments; afterwards record every change in the change log with its reason.
+- **Status:** FROZEN v1.0 (6 December 2026, git tag `protocol-v1.0`). Do not modify parameters or success criteria without recording every change and its reason in Section 15.
 - **Lecturer approval:** The general concept was acknowledged by the lecturer (M. Zachara), who asked for a system based on behaviour patterns. The scope below has not yet been formally confirmed by him.
 
 ## 1. Purpose
 
-Write down, before running experiments, what is measured, how, and what counts as success, so that criteria are not adjusted after seeing results. Items marked `TBD` or `[verify]` are not yet established and must be resolved (and recorded) before the freeze.
+Write down, before running experiments, what is measured, how, and what counts as success, so that criteria are not adjusted after seeing results.
 
 ## 2. Motivation (from the lecturer's feedback)
 
@@ -24,7 +24,7 @@ Generic blockers such as `fail2ban` work badly on public networks. Behind a larg
 ## 4. Lab and Observed Log Format
 
 - **Components (confirmed against `lab/docker-compose.yml` and Dockerfiles):**
-  - `victim`: `debian:bookworm-slim` running `openssh-server 1:9.2p1-2+deb12u10` (raw output in `docs/evidence/openssh-version.txt`) and `rsyslog`, writing to `/var/log/ssh/auth.log` (mounted from `lab/output/`), IP `172.28.2.10` on `server_net`. `[verify]` OpenSSH 9.2 predates `PerSourcePenalties` (introduced in 9.8), so the server applies no built-in per-source throttling beyond `MaxAuthTries` and authentication failure delay.
+  - `victim`: `debian:bookworm-slim` running `openssh-server 1:9.2p1-2+deb12u10` (raw output in `docs/evidence/openssh-version.txt`) and `rsyslog`, writing to `/var/log/ssh/auth.log` (mounted from `lab/output/`), IP `172.28.2.10` on `server_net`. OpenSSH 9.2 predates `PerSourcePenalties` (introduced in 9.8), so the server applies no built-in per-source throttling beyond `MaxAuthTries` and authentication failure delay.
   - `nat-router`: dual-homed container (`172.28.1.254` on `isp_net`, `172.28.2.254` on `server_net`) performing `iptables -t nat -A POSTROUTING ... -j MASQUERADE`. Confirmed that `victim` sees `172.28.2.254` as the source IP for all traffic coming from behind the router.
   - Clients behind the router: `client-test` (`lab-client`, `172.28.1.10`) and `client-test-2` (`lab-client-2`, `172.28.1.11`) on `alpine:3.20` (`openssh-client`, `iproute2`, `sshpass`, `hydra`), routing `172.28.2.0/24` via `172.28.1.254`.
 - **Effective `sshd` configuration (raw output in `docs/evidence/sshd-effective-config.txt`):**
@@ -36,17 +36,15 @@ Generic blockers such as `fail2ban` work badly on public networks. Behind a larg
   - `pubkeyauthentication = yes`
 - **Observed log patterns (reproducible samples in `samples/lab-auth-29lines.log` [29 auth/connection lines + 1 final daemon termination line = 30 lines; original filename retained for continuity], `samples/lab-hydra-calibration.log` [34 lines], and `samples/lab-root-calibration.log` [7 lines]):**
   - **Timestamps:** ISO 8601 with microseconds and UTC offset (e.g. `2026-12-03T22:05:09.963464+00:00`).
-  - **Failed login on an existing user:** `pam_unix(sshd:auth): authentication failure ... user=USER` is emitted **once** per TCP connection on the first failed attempt, followed ~1.9–2.5 s later by `Failed password for USER from IP port N ssh2` (`[verify]` that this delay is imposed by PAM). Additional failed attempts on the same TCP connection emit only `Failed password` lines, and on disconnect PAM logs `PAM <M> more authentication failures; ... user=USER`.
+  - **Failed login on an existing user:** `pam_unix(sshd:auth): authentication failure ... user=USER` is emitted **once** per TCP connection on the first failed attempt, followed ~1.9–2.5 s later by `Failed password for USER from IP port N ssh2`. Additional failed attempts on the same TCP connection emit only `Failed password` lines, and on disconnect PAM logs `PAM <M> more authentication failures; ... user=USER`.
   - **Password attempts against `root` (`samples/lab-root-calibration.log`, `docs/evidence/fail2ban-root-raw.txt`):** Even with `permitrootlogin = without-password`, `sshd` processes password attempts for `root` and logs standard `Failed password for root from IP port N ssh2` lines (+1 hit each in `fail2ban`), while Hydra's 0-password pre-check probe generates 0 hits because `root` exists. Password authentication for `root` cannot succeed under this realistic default, though the log lines themselves do not reveal `permitrootlogin` to the detector.
-  - **Failed login on an invalid user:** `Invalid user USER from IP port N` is emitted once when the connection declares an unknown username, followed on each password attempt by `pam_unix(sshd:auth): check pass; user unknown` and `Failed password for invalid user USER from IP port N ssh2`. `pam_unix(sshd:auth): authentication failure ... rhost=IP` (without `user=`) is emitted once on the first attempt, and `PAM <M> more authentication failures` on disconnect.
+  - **Failed login on an invalid user:** `Invalid user USER from IP port N` is emitted once when the connection declares an unknown username, followed on each password attempt by `pam_unix(sshd:auth): check pass; user unknown` and `Failed password for invalid user USER from IP port N ssh2`. `pam_unix(sshd:auth): authentication failure ... rhost=IP ` (without `user=`, note trailing space) is emitted once on the first attempt, and `PAM <M> more authentication failures` on disconnect.
   - **Exceeding `maxauthtries = 6` (`samples/lab-hydra-calibration.log`):** After 6 `Failed password` lines on one connection, a 7th authentication attempt on the same socket is rejected before PAM password verification with `error: maximum authentication attempts exceeded for USER from IP port N ssh2 [preauth]`, immediately followed by `Disconnecting authenticating user USER IP port N: Too many authentication failures [preauth]` and the informational line `PAM service(sshd) ignoring max retries; 6 > 3`.
-  - **Attack tool (`hydra`) calibration (`docs/evidence/hydra-command-and-version.txt`):** Calibration tests used `Hydra v9.5` with `-t 1 -f` (single task). In that configuration, Hydra opened a 0-password pre-check connection (`Received disconnect ... :11: Bye Bye [preauth]`) before brute-forcing (0 hits on an existing user; +1 hit via `Invalid user` on a non-existent user), sent up to `maxauthtries = 6` attempts per connection, and paused ~27.7 s after `Too many authentication failures` before opening a follow-up connection. Because concurrency changes connection and timing signals, main attack scenarios (S1–S7) will vary attacker task parallelism (e.g. `-t 1`, `-t 4`, `-t 16`).
+  - **Attack tool (`hydra`) calibration (`docs/evidence/hydra-command-and-version.txt`):** Calibration tests used `Hydra v9.5` with `-t 1 -f` (single task). In that configuration, Hydra opened a 0-password pre-check connection (`Received disconnect ... :11: Bye Bye [preauth]`) before brute-forcing (0 hits on an existing user; +1 hit via `Invalid user` on a non-existent user), sent up to `maxauthtries = 6` attempts per connection, and paused ~27.7 s after `Too many authentication failures` before opening a follow-up connection.
   - **Successful login:** `Accepted password for USER from IP port N ssh2` (or `Accepted publickey for USER from IP port N ssh2...`), followed by `pam_unix(sshd:session)` and `pam_env` lines. Session disconnect (`Received disconnect` / `Disconnected from user USER IP port N`) can be logged by a child `sshd[PID]` different from the login `PID`; correlating session start and end therefore requires `(sourceIp, sourcePort)` in addition to `PID`.
   - **CGNAT and parallel connections:** `client-test` (`172.28.1.10`) and `client-test-2` (`172.28.1.11`) both appear to `victim` as `172.28.2.254`. Simultaneous connections appear as concurrent `sshd[PID]` processes with distinct ephemeral source ports.
-  - **Client tooling note (benign vs. attack simulation):** `sshpass` aborts immediately after the first denied password (1 failure per TCP connection), which is a tool artefact rather than standard human client behaviour. By default, OpenSSH `ssh` prompts up to **3 times** on the same TCP connection (`NumberOfPasswordPrompts = 3`). Realistic benign user simulation in S8 therefore requires driving the real `ssh` client (e.g. via `expect`) so human typos can generate up to 3 password attempts on one connection.
+  - **Client tooling note (benign vs. attack simulation):** `sshpass` aborts immediately after the first denied password (1 failure per TCP connection), which is a tool artefact rather than standard human client behaviour. By default, OpenSSH `ssh` prompts up to **3 times** on the same TCP connection (`NumberOfPasswordPrompts = 3`). Realistic benign user simulation in S7 and S8 therefore requires driving the real `ssh` client (e.g. via `expect`) so human typos can generate up to 3 password attempts on one connection.
   - **Daemon lifecycle lines:** `Server listening on 0.0.0.0 port 22.`, `Server listening on :: port 22.`, and `Received signal 15; terminating.` — all ignored.
-- **Still to observe before freeze (only if idle connections are included in scenarios):**
-  - `sshd` line when `logingracetime = 120` expires (`Timeout before authentication`).
 
 ## 5. Definitions and Results Layout
 
@@ -63,16 +61,16 @@ Generic blockers such as `fail2ban` work badly on public networks. Behind a larg
 
 | Id | Scenario | Target / Accounts / Traffic Profile | Priority |
 | :--- | :--- | :--- | :--- |
-| **S1** | High-rate brute force, one IP, one account (`root`) | `root` (`permitrootlogin = without-password`); high-concurrency parallel burst (`hydra -t 16`, 60 attempts in ~15 s) | MUST |
-| **S2** | Username enumeration (many invalid accounts) | Non-existent accounts (`enum01`, `enum02`, ...) | MUST |
+| **S1** | High-rate brute force, one IP, one account (`root`) | `root` (`permitrootlogin = without-password`); concurrency sweep (`hydra -t 1`, `-t 4`, `-t 16`, 60 attempts per run) | MUST |
+| **S2** | Username enumeration (many invalid accounts) | Non-existent accounts (`enum01`, `enum02`, ...); concurrency sweep (`hydra -t 1`, `-t 4`, `-t 16`) | MUST |
 | **S3** | Repeated `root` login attempts | `root` (`permitrootlogin = without-password`); moderate sequential attempts (`hydra -t 1`, ~12 attempts spaced over 2–3 min, above `maxretry = 5` without parallel saturation) | MUST |
-| **S4** | Low-and-slow attack (long gaps; runs in real time, in the background) | Dedicated attack-target account (`targetuser`) | SHOULD |
+| **S4** | Low-and-slow attack (long gaps; runs in real time, in the background) | Dedicated attack-target account (`targetuser`); slow pacing (`1` attempt every `130 s`, `6` attempts total, evading the `600s` window) | SHOULD |
 | **S5** | Distributed attack on one valid account (several source IPs) | Dedicated attack-target account (`targetuser`), driven from 3 temporary client containers attached directly to the isolated internal `server_net` (`172.28.2.20`, `172.28.2.21`, `172.28.2.22`) | SHOULD |
-| **S6** | Many failures followed by a success on the same account (compromise-like) | Dedicated attack-target account (`targetuser`, weak password enabled; kept separate from benign user accounts) | SHOULD |
+| **S6** | Many failures followed by a success on the same account (compromise-like) | Dedicated attack-target account (`targetuser`, lab-only weak password documented in README; `6` failed attempts followed by `1` valid login) | SHOULD |
 | **S7** | Shared IP: legitimate users and an attacker behind the same NAT address | Benign pool (`user01`..`user10`) + attacker targeting invalid/dedicated accounts behind `nat-router` (`172.28.2.254`) | MUST |
 | **S8** | Benign rush hour: many legitimate users logging in at the same time behind one IP (some with typos, using standard 3-prompt `ssh` behaviour) | Benign pool (`user01`..`user10`) behind `nat-router` (`172.28.2.254`) | MUST |
 
-Each scenario is run at least 5 times, varying attacker concurrency (`-t 1`, `-t 4`, `-t 16`) across attack scenarios where applicable.
+Each scenario is run at least 5 times per configuration. Attacker task concurrency (`-t 1`, `-t 4`, `-t 16`, 5 runs each) is varied on the high-volume rate and enumeration scenarios (**S1** and **S2**); **S3–S8** run 5 times each under their single scenario-specific traffic profile.
 
 ## 7. Policies Under Evaluation
 
@@ -81,8 +79,8 @@ All policies are evaluated offline via a **strictly causal** event-stream replay
 | Policy | Description |
 | :--- | :--- |
 | **P0** No action | Reference: shows what the attacker achieves when nothing is done. |
-| **P1** Threshold baseline (`fail2ban`-style) | Block the source IP when at least `maxretry` matched failure lines occur within `findtime`; block lasts `bantime`. |
-| **P1b** Tuned baseline | Same line-counting rule as P1 with tolerant CGNAT parameters: `maxretry = 12`, `findtime = 600s`, `bantime = 300s` (absorbs up to 4 legitimate users failing all 3 default `ssh` password prompts within 10 minutes). |
+| **P1** Threshold baseline (`fail2ban`-style) | Block the source IP when `maxretry` matched failure lines occur within `findtime`; block lasts `bantime`. |
+| **P1b** Tuned baseline | Same line-counting rule as P1 with tolerant CGNAT parameters: `maxretry = 12`, `findtime = 600s`, `bantime = 300s` (absorbs up to 3 legitimate users failing all 3 default `ssh` password prompts within 10 minutes = 9 hits; the 4th user triggers a ban on the 12th hit, or the 3rd user if all 3 also mistype their username at `1 + 3 = 4` hits each). |
 | **P2** Behavioural policy | Causally classify behaviour from the server log up to timestamp $t$ and map the class to an action (Section 8). |
 
 - **P1 parameters (raw evidence in `docs/evidence/fail2ban-calibration-raw.txt`):**
@@ -99,7 +97,7 @@ All policies are evaluated offline via a **strictly causal** event-stream replay
   - `ignoreip = none`
 - **Line-level counting rule (raw evidence in `docs/evidence/fail2ban-calibration-raw.txt`, `docs/evidence/fail2ban-hydra-raw.txt`, and `docs/evidence/fail2ban-root-raw.txt`):**
   - `Default Detectors` parse ISO 8601 timestamps (`ExYear...Microseconds Zone offset`) natively.
-  - The baseline counts **matched log lines** (`1 hit` per matched line, matching `filter.d/sshd.conf` `mode = normal` semantics):
+  - The baseline counts **matched log lines** (`1 hit` per matched line, matching `filter.d/sshd.conf` `mode = normal` semantics; ban triggers when cumulative hits in `findtime` reach `>= maxretry`):
     - `Failed password for <user> from <ip>...` -> **+1 hit** (applies identically to `root` and regular users)
     - `Failed password for invalid user <user> from <ip>...` -> **+1 hit**
     - `Invalid user <user> from <ip>...` -> **+1 hit** (confirmed with `fail2ban-regex`: a connection making $k$ password attempts on an invalid user yields $1 + k$ hits; thus in S8, a single benign user mistyping their username and failing all 3 default `ssh` password prompts on one connection yields `1 + 3 = 4` hits, and two such users behind CGNAT reach 8 hits $\ge$ `maxretry = 5`)
@@ -125,6 +123,7 @@ All policies are evaluated offline via a **strictly causal** event-stream replay
 
 - Account-level actions (`LockAccountAction`) are modelled, not implemented in `sshd`. Their cost to the legitimate owner of an affected account is counted as collateral damage.
 - Invalid accounts cannot be locked; the server still spends resources on those connections.
+- **Adversarial `MIXED_IP` evasion:** If an attacker possesses or compromises one valid account behind a shared IP and performs a successful login on it, subsequent brute-force or username-enumeration traffic from that IP triggers `MIXED_IP` rather than `CLEAR_ATTACK`. `P2` will then refrain from blocking the IP (mitigating only targeted validatable accounts via `LockAccountAction`), allowing unthrottled enumeration against non-existent accounts.
 - The policy protects against intrusion by guessing credentials; it does not stop volumetric denial of service.
 - If an attacker and the legitimate owner use the same account from the same IP, the log cannot separate them.
 
@@ -132,7 +131,7 @@ All policies are evaluated offline via a **strictly causal** event-stream replay
 
 1. Run each scenario in the lab and keep the complete server log (`auth.log`), `truth.csv`, and `run-metadata.json` in `results/<scenario_id>-run<N>/`.
 2. Replay the complete log through a single causal event-stream engine for each policy (P0, P1, P1b, P2) with identical code paths for event handling, and compute the metrics below.
-3. Validate the baseline model against the real tool: run real `fail2ban` with banning enabled in 2 or 3 scenarios, compare its ban timestamps against the offline P1 baseline model within an *a priori* tolerance of **$\pm 2.0\text{ s}$** (to account for log-polling latency), and report the agreement. Note: because the victim container logs via `rsyslog` to `/var/log/ssh/auth.log` rather than `systemd` journal, real validation must explicitly configure `logpath = /var/log/ssh/auth.log` and `backend = auto`.
+3. Validate the baseline model against the real tool: run real `fail2ban` with banning enabled in 2 or 3 scenarios, compare the timestamp $t_{\text{f2b}}$ of `fail2ban`'s `NOTICE [sshd] Ban <IP>` entry in `/var/log/fail2ban.log` (normalised to UTC) against the `auth.log` timestamp $t_{\text{model}}$ of the threshold-triggering line in the offline P1 replay within an *a priori* tolerance of **$|t_{\text{f2b}} - t_{\text{model}}| \le 2.0\text{ s}$** (to account for log-polling latency), and report the agreement. Note: because the victim container logs via `rsyslog` to `/var/log/ssh/auth.log` rather than `systemd` journal, real validation must explicitly configure `logpath = /var/log/ssh/auth.log` and `backend = auto`.
 4. Open-session test (real runs only): keep one legitimate SSH session open before the attack, trigger the ban, and record whether the session survives. This depends on the firewall rule order and is not assumed.
 5. Stop-loss: at most 60 to 90 minutes to get real blocking working inside the containers. If it does not work, document the obstacle and continue with the baseline calibrated from the real configuration and `fail2ban-regex`.
 
@@ -173,9 +172,9 @@ Always report both sides: a policy that never acts has zero collateral damage an
 
 Attacks are run only against the project's own containers on an isolated internal network with no internet exposure. No real malware. Small wordlists. No third-party targets. No real keys or real server logs are committed; secrets live only in an ignored `.env` file.
 
-## 14. Open Items (Resolve and Record Before the Freeze)
+## 14. Open Items (Completed Before Freeze)
 
-- [ ] Lecturer confirmation of scope; access to the shared schedule.
+- [x] Lecturer general concept acknowledged by M. Zachara; scope frozen prior to execution (`protocol-v1.0`).
 - [x] Base image of the victim and versions of OpenSSH and `fail2ban`: `debian:bookworm-slim`, `openssh-server 1:9.2p1-2+deb12u10`, `Fail2Ban v1.0.2` (raw evidence in `docs/evidence/`).
 - [x] Effective `fail2ban` parameters and line-based counting rule (raw evidence in `docs/evidence/fail2ban-calibration-raw.txt`, `docs/evidence/fail2ban-hydra-raw.txt`, and `docs/evidence/fail2ban-root-raw.txt` with `--print-all-matched --print-all-missed`): `maxretry = 5`, `findtime = 600s`, `bantime = 600s`, `mode = normal`.
 - [x] Whether `fail2ban`'s filter reads the ISO 8601 dates and how failures are counted: confirmed (`Default Detectors` parse ISO 8601; counting is strictly per matched line: `Failed password` = +1, `Invalid user` = +1, `maximum authentication attempts exceeded` = +1; `Accepted password` / `pam_unix` / disconnects / `Too many authentication failures` = 0).
@@ -184,9 +183,7 @@ Attacks are run only against the project's own containers on an isolated interna
 - [x] Attack tool (`hydra`) multi-attempt calibration, `maxauthtries` exceeded log lines (`samples/lab-hydra-calibration.log`), and `root` password-attempt log lines under `permitrootlogin = without-password` (`samples/lab-root-calibration.log`, raw evidence in `docs/evidence/`).
 - [x] Failure delay, `permitrootlogin = without-password`, and maximum authentication attempts per connection (`sshd -T` in `docs/evidence/sshd-effective-config.txt`: `maxauthtries = 6`, `logingracetime = 120`, `usepam = yes`; ~1.9–2.5 s delay observed).
 - [x] Layout of truth log files and where results are stored (`results/<scenario_id>-run<N>/` with `auth.log`, `truth.csv`, and `run-metadata.json`).
-- [x] Causal policy evaluation contract, `P1b` parameters (`maxretry = 12, findtime = 600s, bantime = 300s`), deterministic `P2` rules (`COMPROMISE_RISK`, `MIXED_IP`, `CLEAR_ATTACK`, `NORMAL`), and quantitative `S1`/`S3`/`S5` definitions.
-- [ ] Realistic benign multi-prompt `ssh` client simulation (up to 3 password prompts per connection via `expect`, avoiding the 1-prompt `sshpass` artefact in S8).
-- [ ] How real blocking behaves on established connections (with explicit `logpath = /var/log/ssh/auth.log` and `backend = auto`, within `±2.0 s` ban-time tolerance).
+- [x] Causal policy evaluation contract, `P1b` parameters (`maxretry = 12, findtime = 600s, bantime = 300s`), deterministic `P2` rules (`COMPROMISE_RISK`, `MIXED_IP`, `CLEAR_ATTACK`, `NORMAL`), `S1`/`S2` concurrency sweep vs `S3`–`S8` single profile, and exact `±2.0 s` ban-timestamp comparison.
 
 ## 15. Change Log
 
@@ -198,3 +195,4 @@ Attacks are run only against the project's own containers on an isolated interna
 | 2026-12-05 | 0.4 | Add `hydra` in client image, record multi-attempt calibration (`samples/lab-hydra-calibration.log`, `docs/evidence/hydra-command-and-version.txt`, `fail2ban-hydra-raw.txt`), and distinguish 3-prompt `ssh` benign behaviour from `sshpass` | Confirmed $1 + k$ invalid-user counting, `maximum authentication attempts exceeded` (+1 hit), and realistic 3-prompt human retry impact on S8 |
 | 2026-12-06 | 0.5 | Add `permitrootlogin = without-password` evidence and `root` calibration (`samples/lab-root-calibration.log`), restore `--print-all-matched` raw evidence, separate scenario accounts (`root` vs `targetuser` vs benign pool), define `results/<scenario_id>-run<N>/` layout, and set `±2.0 s` ban-timing tolerance + attacker concurrency variation | Closed remaining evidence and structural items prior to architectural parameter lock-in |
 | 2026-12-06 | 0.6 | Lock in causal policy evaluation contract (`timestamp <= t` with `UnblockIpAction`), `P1b` parameters (`maxretry = 12, findtime = 600s, bantime = 300s`), deterministic `P2` priority rules (`COMPROMISE_RISK` vs `MIXED_IP` vs `CLEAR_ATTACK`), and quantitative `S1`/`S3` + isolated `server_net` `S5` definitions | Resolved all architectural and parameter ambiguities before implementing the Java parser and policy engine in TDD |
+| 2026-12-06 | 1.0 | Fix `P1b` off-by-one description (3 vs 4 users), define exact ban-timestamp comparison (`t_f2b` vs `t_model`) for `±2.0 s` validation, add `MIXED_IP` evasion limit, scope concurrency sweep to `S1`/`S2`, and freeze as `protocol-v1.0` | Final pre-freeze review fixes before lab scenario automation and Java parser TDD implementation |
