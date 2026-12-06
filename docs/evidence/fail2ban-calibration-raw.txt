@@ -1,57 +1,5 @@
-debconf: delaying package configuration, since apt-utils is not installed
-Fail2Ban v1.0.2
-bantime  = 10m
-findtime  = 10m
-maxretry = 5
-backend = auto
-mode = normal
-[sshd]
-
-# To use more aggressive sshd modes set filter parameter "mode" in jail.local:
-# normal (default), ddos, extra or aggressive (combines all).
-# See "tests/files/logs/sshd" or "filter.d/sshd.conf" for usage example and details.
-#mode   = normal
-port    = ssh
-logpath = %(sshd_log)s
-backend = %(sshd_backend)s
-
-
-[dropbear]
-==> /etc/fail2ban/jail.d/defaults-debian.conf <==
-[sshd]
-enabled = true
-
-==> /etc/fail2ban/paths-debian.conf <==
-# Debian
-
-[INCLUDES]
-
-before = paths-common.conf
-
-after  = paths-overrides.local
-
-
-[DEFAULT]
-
-syslog_mail = /var/log/mail.log
-
-# control the `mail.warn` setting, see `/etc/rsyslog.d/50-default.conf` (if commented `mail.*` wins).
-# syslog_mail_warn = /var/log/mail.warn
-syslog_mail_warn = %(syslog_mail)s
-
-syslog_user  =  /var/log/user.log
-
-syslog_ftp = /var/log/syslog
-
-syslog_daemon =  /var/log/daemon.log
-
-exim_main_log = /var/log/exim4/mainlog
-
-# was in debian squeezy but not in wheezy
-# /etc/proftpd/proftpd.conf (SystemLog)
-proftpd_log = /var/log/proftpd/proftpd.log
-
-roundcube_errors_log = /var/log/roundcube/errors.log
+# Command: fail2ban-regex /logs/lab-auth-29lines.log sshd (Debian bookworm-slim, Fail2Ban v1.0.2 defaults)
+# Date (UTC): 2026-12-06T11:23:42Z
 
 Running tests
 =============
@@ -90,14 +38,6 @@ Date template hits:
 Lines: 30 lines, 12 ignored, 6 matched, 12 missed
 [processed in 0.00 sec]
 
-|- Matched line(s):
-|  2026-12-03T22:05:09.963464+00:00 victim sshd[11]: Failed password for miguel from 172.28.2.254 port 39276 ssh2
-|  2026-12-04T11:41:02.931170+00:00 victim sshd[23]: Invalid user admin from 172.28.2.254 port 35718
-|  2026-12-04T11:41:05.205095+00:00 victim sshd[23]: Failed password for invalid user admin from 172.28.2.254 port 35718 ssh2
-|  2026-12-04T11:41:34.325564+00:00 victim sshd[33]: Failed password for miguel from 172.28.2.254 port 41650 ssh2
-|  2026-12-04T11:41:59.186871+00:00 victim sshd[35]: Failed password for miguel from 172.28.2.254 port 46110 ssh2
-|  2026-12-04T11:41:59.190248+00:00 victim sshd[36]: Failed password for miguel from 172.28.2.254 port 52720 ssh2
-`-
 |- Ignored line(s):
 |  2026-12-03T22:05:08.037841+00:00 victim sshd[11]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=172.28.2.254  user=miguel
 |  2026-12-03T22:05:11.359351+00:00 victim sshd[11]: Connection closed by authenticating user miguel 172.28.2.254 port 39276 [preauth]

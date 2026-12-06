@@ -1,1 +1,4 @@
-openssh-server 1:9.2p1-2+deb12u10
+# Command: docker compose -f lab/docker-compose.yml run --rm --no-deps --entrypoint sh victim -c 'dpkg-query -W openssh-server && sshd -V 2>&1'
+# Date (UTC): 2026-12-06T11:23:23Z
+openssh-server	1:9.2p1-2+deb12u10
+OpenSSH_9.2, OpenSSL 3.0.22 25 Aug 2026
