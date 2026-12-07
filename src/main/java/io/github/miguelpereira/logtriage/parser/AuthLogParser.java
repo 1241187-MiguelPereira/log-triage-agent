@@ -89,11 +89,11 @@ public final class AuthLogParser {
     );
 
     // Family 5: PAM (no TCP port)
-    private static final Pattern PAM_UNIX_MESSAGE = Pattern.compile(
-            "^pam_unix\\(sshd:[^)]+\\):\\s+(.*)$"
+    private static final Pattern PAM_MODULE_MESSAGE = Pattern.compile(
+            "^pam_\\w+\\(sshd:[^)]+\\):\\s+(.*)$"
     );
-    private static final Pattern PAM_MORE_FAILURES = Pattern.compile(
-            "^PAM \\d+ more authentication failures?;.*$"
+    private static final Pattern PAM_SUMMARY_NOTICE = Pattern.compile(
+            "^PAM (?:\\d+ more authentication failures?;.*|service\\(sshd\\) .*)$"
     );
     private static final Pattern PAM_RHOST = Pattern.compile(
             "(?:^|\\s)rhost=(\\S+)"
@@ -262,7 +262,7 @@ public final class AuthLogParser {
     }
 
     private Optional<AuthEvent> tryParsePam(Instant timestamp, int pid, String message, String rawLine) {
-        Matcher unixMatcher = PAM_UNIX_MESSAGE.matcher(message);
+        Matcher unixMatcher = PAM_MODULE_MESSAGE.matcher(message);
         if (unixMatcher.matches()) {
             String detail = unixMatcher.group(1);
             EventType type = detail.startsWith("authentication failure")
@@ -282,7 +282,7 @@ public final class AuthLogParser {
             ));
         }
 
-        if (PAM_MORE_FAILURES.matcher(message).matches()) {
+        if (PAM_SUMMARY_NOTICE.matcher(message).matches()) {
             return Optional.of(new AuthEvent(
                     timestamp,
                     pid,
