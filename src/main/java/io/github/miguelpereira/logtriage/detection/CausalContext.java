@@ -1,6 +1,7 @@
 package io.github.miguelpereira.logtriage.detection;
 
 import io.github.miguelpereira.logtriage.parser.AuthEvent;
+import io.github.miguelpereira.logtriage.parser.EventType;
 import io.github.miguelpereira.logtriage.parser.FailureHitCounter;
 
 import java.time.Duration;
@@ -19,6 +20,8 @@ public final class CausalContext {
     private final Map<String, Instant> activeIpBlocks = new HashMap<>();
     private final Map<String, Instant> activeAccountLocks = new HashMap<>();
     private final Map<String, Deque<Instant>> ipFailureHitTimestamps = new HashMap<>();
+    private final Map<String, Deque<Instant>> accountFailureHitTimestamps = new HashMap<>();
+    private final Map<String, Map<String, Deque<Instant>>> ipValidLoginsByAccount = new HashMap<>();
 
     void advanceTo(AuthEvent event) {
         this.currentTime = event.timestamp();
@@ -29,14 +32,38 @@ public final class CausalContext {
         activeIpBlocks.entrySet().removeIf(entry -> !currentTime.isBefore(entry.getValue()));
         activeAccountLocks.entrySet().removeIf(entry -> !currentTime.isBefore(entry.getValue()));
 
-        if (event.sourceIp() != null && hitCounter.isFailureHit(event)) {
-            Deque<Instant> hits = ipFailureHitTimestamps.computeIfAbsent(event.sourceIp(), k -> new ArrayDeque<>());
-            hits.addLast(currentTime);
-            Instant cutoff = currentTime.minus(MAX_HISTORY);
-            while (!hits.isEmpty() && hits.peekFirst().isBefore(cutoff)) {
-                hits.removeFirst();
+        if (hitCounter.isFailureHit(event)) {
+            if (event.sourceIp() != null) {
+                recordTimestamp(ipFailureHitTimestamps, event.sourceIp(), currentTime);
+            }
+            if (event.username() != null) {
+                recordTimestamp(accountFailureHitTimestamps, event.username(), currentTime);
             }
         }
+
+        if (isSuccessfulLogin(event.type()) && event.sourceIp() != null && event.username() != null) {
+            Map<String, Deque<Instant>> byAccount = ipValidLoginsByAccount.computeIfAbsent(
+                    event.sourceIp(), k -> new HashMap<>()
+            );
+            recordTimestamp(byAccount, event.username(), currentTime);
+        }
+    }
+
+    private void recordTimestamp(Map<String, Deque<Instant>> index, String key, Instant ts) {
+        Deque<Instant> queue = index.computeIfAbsent(key, k -> new ArrayDeque<>());
+        queue.addLast(ts);
+        pruneOlderThanMaxHistory(queue);
+    }
+
+    private void pruneOlderThanMaxHistory(Deque<Instant> queue) {
+        Instant cutoff = currentTime.minus(MAX_HISTORY);
+        while (!queue.isEmpty() && queue.peekFirst().isBefore(cutoff)) {
+            queue.removeFirst();
+        }
+    }
+
+    private boolean isSuccessfulLogin(EventType type) {
+        return type == EventType.ACCEPTED_PASSWORD || type == EventType.ACCEPTED_PUBLICKEY;
     }
 
     void registerAction(PolicyAction action) {
@@ -59,16 +86,53 @@ public final class CausalContext {
     }
 
     public long ipFailureHitsInWindow(String sourceIp, Duration window) {
-        if (sourceIp == null || currentTime == null) {
-            return 0;
+        return countInWindow(ipFailureHitTimestamps.get(sourceIp), window);
+    }
+
+    public long accountFailureHitsInWindow(String username, Duration window) {
+        return countInWindow(accountFailureHitTimestamps.get(username), window);
+    }
+
+    public boolean hasValidLoginOnAccountFromIp(String sourceIp, String username, Duration window) {
+        if (sourceIp == null || username == null || currentTime == null) {
+            return false;
         }
-        Deque<Instant> hits = ipFailureHitTimestamps.get(sourceIp);
-        if (hits == null || hits.isEmpty()) {
+        Map<String, Deque<Instant>> byAccount = ipValidLoginsByAccount.get(sourceIp);
+        if (byAccount == null) {
+            return false;
+        }
+        return countInWindow(byAccount.get(username), window) > 0;
+    }
+
+    public boolean hasCleanValidLoginFromIp(
+            String sourceIp,
+            Duration validWindow,
+            Duration failureWindow,
+            int compromiseFailureThreshold
+    ) {
+        if (sourceIp == null || currentTime == null) {
+            return false;
+        }
+        Map<String, Deque<Instant>> byAccount = ipValidLoginsByAccount.get(sourceIp);
+        if (byAccount == null || byAccount.isEmpty()) {
+            return false;
+        }
+        for (Map.Entry<String, Deque<Instant>> entry : byAccount.entrySet()) {
+            if (countInWindow(entry.getValue(), validWindow) > 0
+                    && accountFailureHitsInWindow(entry.getKey(), failureWindow) < compromiseFailureThreshold) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private long countInWindow(Deque<Instant> timestamps, Duration window) {
+        if (timestamps == null || timestamps.isEmpty() || currentTime == null) {
             return 0;
         }
         Instant windowStart = currentTime.minus(window);
         long count = 0;
-        for (Instant ts : hits) {
+        for (Instant ts : timestamps) {
             if (!ts.isBefore(windowStart)) {
                 count++;
             }
