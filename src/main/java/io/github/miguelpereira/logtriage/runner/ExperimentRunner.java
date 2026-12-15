@@ -14,9 +14,15 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.Instant;
 import java.util.*;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 import java.util.stream.Stream;
 
 public final class ExperimentRunner {
+
+    private static final Pattern METADATA_CONFIG_ID = Pattern.compile("\"config_id\"\\s*:\\s*\"([^\"]+)\"");
+    private static final Pattern METADATA_THREADS = Pattern.compile("\"(?:threads|concurrency)\"\\s*:\\s*(\\d+)");
+    private static final Pattern RUN_DIR_PREFIX = Pattern.compile("^(.+)-run\\d+$");
 
     private final AuthLogParser parser = new AuthLogParser();
     private final CausalReplayEngine engine = new CausalReplayEngine();
@@ -50,6 +56,12 @@ public final class ExperimentRunner {
             String runId = runDir.getFileName().toString();
             List<String> rawLines = Files.readAllLines(runDir.resolve("auth.log"));
             List<TruthRecord> truthRecords = TruthCsvReader.read(runDir.resolve("truth.csv"));
+            String scenarioId = truthRecords.stream()
+                    .map(TruthRecord::scenarioId)
+                    .filter(Objects::nonNull)
+                    .findFirst()
+                    .orElse("UNKNOWN");
+            String configId = resolveConfigId(runDir, runId, scenarioId);
 
             for (Map.Entry<String, DetectionPolicy> entry : policies.entrySet()) {
                 String policyName = entry.getKey();
@@ -63,13 +75,15 @@ public final class ExperimentRunner {
                 long elapsedMs = (System.nanoTime() - startNanos) / 1_000_000L;
 
                 RunMetrics metrics = evaluator.evaluate(truthRecords, replayResult);
-                Optional<Instant> firstActionTs = replayResult.actions().stream()
-                        .filter(a -> a instanceof PolicyAction.BlockIpAction || a instanceof PolicyAction.LockAccountAction)
-                        .map(PolicyAction::timestamp)
-                        .min(Instant::compareTo);
+                Optional<Instant> firstActionTs = metrics.firstRelevantActionTimestamp()
+                        .or(() -> replayResult.actions().stream()
+                                .filter(a -> a instanceof PolicyAction.BlockIpAction || a instanceof PolicyAction.LockAccountAction)
+                                .map(PolicyAction::timestamp)
+                                .min(Instant::compareTo));
 
                 allRows.add(new RunRow(
                         runId,
+                        configId,
                         policyName,
                         rawLines.size(),
                         elapsedMs,
@@ -87,10 +101,30 @@ public final class ExperimentRunner {
         return new ExperimentReport(allRows, summaries, p2Matrix);
     }
 
+    private String resolveConfigId(Path runDir, String runId, String scenarioId) throws IOException {
+        Path metadataFile = runDir.resolve("run-metadata.json");
+        if (Files.exists(metadataFile)) {
+            String json = Files.readString(metadataFile);
+            Matcher cfgMatcher = METADATA_CONFIG_ID.matcher(json);
+            if (cfgMatcher.find()) {
+                return cfgMatcher.group(1);
+            }
+            Matcher threadsMatcher = METADATA_THREADS.matcher(json);
+            if (threadsMatcher.find()) {
+                return scenarioId + "-t" + threadsMatcher.group(1);
+            }
+        }
+        Matcher dirMatcher = RUN_DIR_PREFIX.matcher(runId);
+        if (dirMatcher.matches()) {
+            return dirMatcher.group(1);
+        }
+        return scenarioId;
+    }
+
     private List<SummaryRow> aggregateSummaries(List<RunRow> rows) {
         Map<String, List<RunRow>> grouped = new LinkedHashMap<>();
         for (RunRow row : rows) {
-            String key = row.metrics().scenarioId() + "|" + row.policyName();
+            String key = row.configId() + "|" + row.policyName();
             grouped.computeIfAbsent(key, k -> new ArrayList<>()).add(row);
         }
 
@@ -98,6 +132,7 @@ public final class ExperimentRunner {
         for (List<RunRow> group : grouped.values()) {
             RunRow first = group.get(0);
             String scenarioId = first.metrics().scenarioId();
+            String configId = first.configId();
             String policyName = first.policyName();
 
             double[] collateralRates = group.stream()
@@ -106,6 +141,8 @@ public final class ExperimentRunner {
                     .mapToDouble(r -> r.metrics().distinctBenignUsersAffected()).toArray();
             double[] attackerAfter = group.stream()
                     .mapToDouble(r -> r.metrics().attackerAttemptsAfterFirstAction()).toArray();
+            double[] attackerUnblockedAfter = group.stream()
+                    .mapToDouble(r -> r.metrics().attackerAttemptsUnblockedAfterAction()).toArray();
             double[] delaysMs = group.stream()
                     .flatMap(r -> r.metrics().detectionDelay().stream())
                     .mapToDouble(d -> (double) d.toMillis())
@@ -116,16 +153,20 @@ public final class ExperimentRunner {
 
             summaries.add(new SummaryRow(
                     scenarioId,
+                    configId,
                     policyName,
                     group.size(),
                     mean(collateralRates),
-                    sampleStd(collateralRates),
+                    optionalSampleStd(collateralRates),
                     mean(affectedUsers),
-                    sampleStd(affectedUsers),
+                    optionalSampleStd(affectedUsers),
                     mean(attackerAfter),
-                    sampleStd(attackerAfter),
-                    mean(delaysMs),
-                    sampleStd(delaysMs),
+                    optionalSampleStd(attackerAfter),
+                    mean(attackerUnblockedAfter),
+                    optionalSampleStd(attackerUnblockedAfter),
+                    delaysMs.length,
+                    optionalMean(delaysMs),
+                    optionalSampleStd(delaysMs),
                     missed,
                     maliciousSuccess
             ));
@@ -144,9 +185,13 @@ public final class ExperimentRunner {
         return sum / values.length;
     }
 
-    private double sampleStd(double[] values) {
+    private OptionalDouble optionalMean(double[] values) {
+        return values.length == 0 ? OptionalDouble.empty() : OptionalDouble.of(mean(values));
+    }
+
+    private OptionalDouble optionalSampleStd(double[] values) {
         if (values.length <= 1) {
-            return 0.0;
+            return OptionalDouble.empty();
         }
         double avg = mean(values);
         double sqDiffSum = 0.0;
@@ -154,6 +199,6 @@ public final class ExperimentRunner {
             double diff = v - avg;
             sqDiffSum += diff * diff;
         }
-        return Math.sqrt(sqDiffSum / (values.length - 1));
+        return OptionalDouble.of(Math.sqrt(sqDiffSum / (values.length - 1)));
     }
 }

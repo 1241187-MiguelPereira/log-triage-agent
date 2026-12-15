@@ -67,8 +67,10 @@
                 <rule>
                   <element>PACKAGE</element>
                   <includes>
-                    <include>io.github.miguelpereira.logtriage.domain</include>
-                    <include>io.github.miguelpereira.logtriage.parser</include>
+                    <include>io/github/miguelpereira/logtriage/parser/*</include>
+                    <include>io/github/miguelpereira/logtriage/detection/*</include>
+                    <include>io/github/miguelpereira/logtriage/evaluation/*</include>
+                    <include>io/github/miguelpereira/logtriage/runner/*</include>
                   </includes>
                   <limits>
                     <limit>

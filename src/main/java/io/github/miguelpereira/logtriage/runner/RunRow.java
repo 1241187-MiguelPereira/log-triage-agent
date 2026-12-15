@@ -7,6 +7,7 @@ import java.util.Optional;
 
 public record RunRow(
         String runId,
+        String configId,
         String policyName,
         int logLines,
         long processingTimeMs,

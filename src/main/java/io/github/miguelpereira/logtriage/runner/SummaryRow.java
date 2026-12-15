@@ -1,17 +1,23 @@
 package io.github.miguelpereira.logtriage.runner;
 
+import java.util.OptionalDouble;
+
 public record SummaryRow(
         String scenarioId,
+        String configId,
         String policyName,
         int runsCount,
         double collateralRateMean,
-        double collateralRateStd,
+        OptionalDouble collateralRateStd,
         double affectedUsersMean,
-        double affectedUsersStd,
+        OptionalDouble affectedUsersStd,
         double attackerAfterActionMean,
-        double attackerAfterActionStd,
-        double detectionDelayMsMean,
-        double detectionDelayMsStd,
+        OptionalDouble attackerAfterActionStd,
+        double attackerUnblockedAfterActionMean,
+        OptionalDouble attackerUnblockedAfterActionStd,
+        int detectedEpisodes,
+        OptionalDouble detectionDelayMsMean,
+        OptionalDouble detectionDelayMsStd,
         int missedEpisodes,
         int maliciousSuccessEpisodes
 ) {

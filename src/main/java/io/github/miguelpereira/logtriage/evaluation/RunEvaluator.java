@@ -7,12 +7,21 @@ import io.github.miguelpereira.logtriage.detection.ThreatClass;
 import java.time.Duration;
 import java.time.Instant;
 import java.util.*;
+import java.util.stream.Collectors;
 
 public final class RunEvaluator {
 
-    private record DamageWindow(String target, boolean ipScoped, Instant start, Instant end) {
-        boolean contains(Instant ts) {
-            return !ts.isBefore(start) && ts.isBefore(end);
+    private static final class DamageWindow {
+        final Instant start;
+        Instant end;
+        final String target;
+        final boolean ipScoped;
+
+        DamageWindow(Instant start, Instant end, String target, boolean ipScoped) {
+            this.start = start;
+            this.end = end;
+            this.target = target;
+            this.ipScoped = ipScoped;
         }
     }
 
@@ -22,147 +31,174 @@ public final class RunEvaluator {
 
         String scenarioId = truthRecords.stream()
                 .map(TruthRecord::scenarioId)
-                .filter(s -> s != null && !s.isBlank())
+                .filter(Objects::nonNull)
                 .findFirst()
                 .orElse("UNKNOWN");
 
-        ThreatClass expectedClass = expectedClassForScenario(scenarioId);
-        ThreatClass predictedClass = replayResult.highestPriorityClass();
+        List<TruthRecord> benignRecords = truthRecords.stream()
+                .filter(r -> r.actorType() == ActorType.BENIGN)
+                .toList();
+        List<TruthRecord> attackerRecords = truthRecords.stream()
+                .filter(r -> r.actorType() == ActorType.ATTACKER)
+                .toList();
 
         List<DamageWindow> damageWindows = buildDamageWindows(replayResult.actions());
 
-        int benignTotal = 0;
         int benignBlocked = 0;
-        Set<String> affectedBenignUsers = new HashSet<>();
-
-        int attackerTotal = 0;
-        Instant firstAttackTime = null;
-
-        for (TruthRecord record : truthRecords) {
-            if (record.isBenign()) {
-                benignTotal++;
-                if (isBlocked(record, damageWindows)) {
-                    benignBlocked++;
-                    affectedBenignUsers.add(record.actor());
-                }
-            } else if (record.isAttacker()) {
-                attackerTotal++;
-                if (firstAttackTime == null || record.timestamp().isBefore(firstAttackTime)) {
-                    firstAttackTime = record.timestamp();
+        Set<String> affectedBenignUsers = new LinkedHashSet<>();
+        for (TruthRecord record : benignRecords) {
+            if (isBlocked(record, damageWindows)) {
+                benignBlocked++;
+                if (record.account() != null) {
+                    affectedBenignUsers.add(record.account());
                 }
             }
         }
 
-        Instant firstActionTime = replayResult.actions().stream()
-                .filter(a -> a instanceof PolicyAction.BlockIpAction || a instanceof PolicyAction.LockAccountAction)
-                .map(PolicyAction::timestamp)
-                .min(Instant::compareTo)
-                .orElse(null);
+        double collateralDamageRate = benignRecords.isEmpty()
+                ? 0.0
+                : (double) benignBlocked / benignRecords.size();
 
-        int attackerAfterFirstAction = 0;
-        boolean maliciousSuccessBeforeAction = false;
+        Set<String> attackerIps = attackerRecords.stream()
+                .map(TruthRecord::publicIp)
+                .filter(Objects::nonNull)
+                .collect(Collectors.toSet());
+        Set<String> attackerAccounts = attackerRecords.stream()
+                .map(TruthRecord::account)
+                .filter(Objects::nonNull)
+                .collect(Collectors.toSet());
 
-        for (TruthRecord record : truthRecords) {
-            if (!record.isAttacker()) {
-                continue;
-            }
-            if (firstActionTime == null || record.timestamp().isAfter(firstActionTime)) {
-                attackerAfterFirstAction++;
-            }
-            if (record.isObservedSuccess()
-                    && (firstActionTime == null || !record.timestamp().isAfter(firstActionTime))) {
-                maliciousSuccessBeforeAction = true;
-            }
-        }
+        Optional<Instant> firstAttackerTs = attackerRecords.stream()
+                .map(TruthRecord::timestamp)
+                .min(Instant::compareTo);
 
-        Optional<Duration> detectionDelay = (firstAttackTime != null && firstActionTime != null)
-                ? Optional.of(Duration.between(firstAttackTime, firstActionTime))
+        Optional<PolicyAction> firstRelevantAction = firstAttackerTs.flatMap(episodeStart ->
+                replayResult.actions().stream()
+                        .filter(a -> !a.timestamp().isBefore(episodeStart))
+                        .filter(a -> isRelevantToAttacker(a, attackerIps, attackerAccounts))
+                        .min(Comparator.comparing(PolicyAction::timestamp))
+        );
+
+        Optional<Instant> firstRelevantActionTs = firstRelevantAction.map(PolicyAction::timestamp);
+
+        Optional<Duration> detectionDelay = (firstAttackerTs.isPresent() && firstRelevantActionTs.isPresent())
+                ? Optional.of(Duration.between(firstAttackerTs.get(), firstRelevantActionTs.get()))
                 : Optional.empty();
 
-        boolean episodeMissed = attackerTotal > 0 && firstActionTime == null;
-        double collateralRate = benignTotal == 0 ? 0.0 : (double) benignBlocked / benignTotal;
+        boolean episodeMissed = !attackerRecords.isEmpty() && firstRelevantAction.isEmpty();
+        int attackerAfterAction = 0;
+        int attackerBlockedAfterAction = 0;
+        int attackerUnblockedAfterAction = 0;
+        for (TruthRecord record : attackerRecords) {
+            if (firstRelevantActionTs.isEmpty() || record.timestamp().isAfter(firstRelevantActionTs.get())) {
+                attackerAfterAction++;
+                if (isBlocked(record, damageWindows)) {
+                    attackerBlockedAfterAction++;
+                } else {
+                    attackerUnblockedAfterAction++;
+                }
+            }
+        }
+
+        boolean maliciousSuccessBeforeAction = attackerRecords.stream()
+                .filter(r -> "SUCCESS".equalsIgnoreCase(r.observedOutcome()))
+                .anyMatch(r -> firstRelevantActionTs.isEmpty()
+                        || !r.timestamp().isAfter(firstRelevantActionTs.get()));
+
+        ThreatClass expectedClass = expectedClassForScenario(scenarioId);
+        ThreatClass predictedClass = replayResult.highestPriorityClass();
 
         return new RunMetrics(
                 scenarioId,
                 expectedClass,
                 predictedClass,
-                benignTotal,
+                benignRecords.size(),
                 benignBlocked,
-                collateralRate,
+                collateralDamageRate,
                 affectedBenignUsers.size(),
-                attackerTotal,
-                attackerAfterFirstAction,
+                attackerRecords.size(),
+                attackerAfterAction,
+                attackerBlockedAfterAction,
+                attackerUnblockedAfterAction,
                 detectionDelay,
+                firstRelevantActionTs,
                 episodeMissed,
                 maliciousSuccessBeforeAction
         );
     }
 
-    public static ThreatClass expectedClassForScenario(String scenarioId) {
-        if (scenarioId == null) {
-            return ThreatClass.NORMAL;
+    private boolean isRelevantToAttacker(
+            PolicyAction action,
+            Set<String> attackerIps,
+            Set<String> attackerAccounts
+    ) {
+        if (action instanceof PolicyAction.BlockIpAction blockIp) {
+            return attackerIps.contains(blockIp.sourceIp());
         }
-        String normalized = scenarioId.trim().toUpperCase(Locale.ROOT);
-        if (normalized.startsWith("S1")
-                || normalized.startsWith("S2")
-                || normalized.startsWith("S3")
-                || normalized.startsWith("S4")
-                || normalized.startsWith("S5")) {
-            return ThreatClass.CLEAR_ATTACK;
+        if (action instanceof PolicyAction.LockAccountAction lockAccount) {
+            return attackerAccounts.contains(lockAccount.username());
         }
-        if (normalized.startsWith("S6")) {
-            return ThreatClass.COMPROMISE_RISK;
-        }
-        if (normalized.startsWith("S7")) {
-            return ThreatClass.MIXED_IP;
-        }
-        return ThreatClass.NORMAL;
+        return false;
     }
 
     private List<DamageWindow> buildDamageWindows(List<PolicyAction> actions) {
-        List<DamageWindow> completed = new ArrayList<>();
-        Map<String, DamageWindow> activeIpWindows = new HashMap<>();
-
+        List<DamageWindow> windows = new ArrayList<>();
         for (PolicyAction action : actions) {
-            switch (action) {
-                case PolicyAction.BlockIpAction block -> {
-                    DamageWindow previous = activeIpWindows.put(
-                            block.sourceIp(),
-                            new DamageWindow(block.sourceIp(), true, block.timestamp(), block.expiresAt())
-                    );
-                    if (previous != null) {
-                        completed.add(previous);
+            if (action instanceof PolicyAction.BlockIpAction blockIp) {
+                windows.add(new DamageWindow(
+                        blockIp.timestamp(),
+                        blockIp.expiresAt(),
+                        blockIp.sourceIp(),
+                        true
+                ));
+            } else if (action instanceof PolicyAction.UnblockIpAction unblockIp) {
+                Instant unblockTs = unblockIp.timestamp();
+                for (DamageWindow w : windows) {
+                    if (w.ipScoped
+                            && w.target.equals(unblockIp.sourceIp())
+                            && !unblockTs.isBefore(w.start)
+                            && unblockTs.isBefore(w.end)) {
+                        w.end = unblockTs;
                     }
                 }
-                case PolicyAction.UnblockIpAction unblock -> {
-                    DamageWindow active = activeIpWindows.remove(unblock.sourceIp());
-                    if (active != null) {
-                        Instant effectiveEnd = unblock.timestamp().isBefore(active.end())
-                                ? unblock.timestamp()
-                                : active.end();
-                        completed.add(new DamageWindow(active.target(), true, active.start(), effectiveEnd));
-                    }
-                }
-                case PolicyAction.LockAccountAction lock ->
-                        completed.add(new DamageWindow(lock.username(), false, lock.timestamp(), lock.expiresAt()));
+            } else if (action instanceof PolicyAction.LockAccountAction lockAccount) {
+                windows.add(new DamageWindow(
+                        lockAccount.timestamp(),
+                        lockAccount.expiresAt(),
+                        lockAccount.username(),
+                        false
+                ));
             }
         }
-        completed.addAll(activeIpWindows.values());
-        return completed;
+        return windows;
     }
 
     private boolean isBlocked(TruthRecord record, List<DamageWindow> windows) {
-        for (DamageWindow window : windows) {
-            if (!window.contains(record.timestamp())) {
-                continue;
-            }
-            if (window.ipScoped() && window.target().equals(record.publicIp())) {
-                return true;
-            }
-            if (!window.ipScoped() && window.target().equals(record.account())) {
-                return true;
+        Instant ts = record.timestamp();
+        for (DamageWindow w : windows) {
+            if (!ts.isBefore(w.start) && ts.isBefore(w.end)) {
+                if (w.ipScoped && w.target.equals(record.publicIp())) {
+                    return true;
+                }
+                if (!w.ipScoped && w.target.equals(record.account())) {
+                    return true;
+                }
             }
         }
         return false;
+    }
+
+    private ThreatClass expectedClassForScenario(String scenarioId) {
+        String upper = scenarioId.toUpperCase(Locale.ROOT);
+        if (upper.startsWith("S8")) {
+            return ThreatClass.NORMAL;
+        }
+        if (upper.startsWith("S7")) {
+            return ThreatClass.MIXED_IP;
+        }
+        if (upper.startsWith("S6")) {
+            return ThreatClass.COMPROMISE_RISK;
+        }
+        return ThreatClass.CLEAR_ATTACK;
     }
 }
