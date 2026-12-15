@@ -104,7 +104,7 @@ public final class CausalContext {
         return countInWindow(byAccount.get(username), window) > 0;
     }
 
-    public boolean hasCleanValidLoginFromIp(
+    public boolean hasCleanValidLoginOnDistinctAccount(
             String sourceIp,
             Duration validWindow,
             Duration failureWindow,
@@ -117,9 +117,15 @@ public final class CausalContext {
         if (byAccount == null || byAccount.isEmpty()) {
             return false;
         }
+        long totalIpFailures = ipFailureHitsInWindow(sourceIp, failureWindow);
         for (Map.Entry<String, Deque<Instant>> entry : byAccount.entrySet()) {
+            String validAccount = entry.getKey();
+            long validAccountFailures = accountFailureHitsInWindow(validAccount, failureWindow);
+            long otherAccountsFailures = totalIpFailures - validAccountFailures;
+
             if (countInWindow(entry.getValue(), validWindow) > 0
-                    && accountFailureHitsInWindow(entry.getKey(), failureWindow) < compromiseFailureThreshold) {
+                    && validAccountFailures < compromiseFailureThreshold
+                    && otherAccountsFailures > 0) {
                 return true;
             }
         }
@@ -133,7 +139,7 @@ public final class CausalContext {
         Instant windowStart = currentTime.minus(window);
         long count = 0;
         for (Instant ts : timestamps) {
-            if (!ts.isBefore(windowStart)) {
+            if (!ts.isBefore(windowStart) && !ts.isAfter(currentTime)) {
                 count++;
             }
         }

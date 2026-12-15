@@ -119,7 +119,10 @@ public final class AuthLogParser {
             return unknown(line);
         }
 
-        int pid = Integer.parseInt(headerMatcher.group(2));
+        int pid = parsePositiveInt(headerMatcher.group(2));
+        if (pid <= 0) {
+            return unknown(line);
+        }
         String message = headerMatcher.group(3);
 
         return classifyMessage(timestamp, pid, message, line);
@@ -320,7 +323,10 @@ public final class AuthLogParser {
     ) {
         String username = matcher.group(1);
         String sourceIp = matcher.group(2);
-        int sourcePort = Integer.parseInt(matcher.group(3));
+        int sourcePort = parseTcpPort(matcher.group(3));
+        if (sourcePort < 0) {
+            return unknown(rawLine);
+        }
 
         return new AuthEvent(
                 timestamp,
@@ -342,6 +348,11 @@ public final class AuthLogParser {
             boolean invalidUser,
             String rawLine
     ) {
+        int sourcePort = parseTcpPort(matcher.group(3));
+        if (sourcePort < 0) {
+            return unknown(rawLine);
+        }
+
         return new AuthEvent(
                 timestamp,
                 pid,
@@ -349,7 +360,7 @@ public final class AuthLogParser {
                 matcher.group(1),
                 invalidUser,
                 matcher.group(2),
-                Integer.parseInt(matcher.group(3)),
+                sourcePort,
                 matcher.group(4),
                 rawLine
         );
@@ -362,6 +373,11 @@ public final class AuthLogParser {
             Matcher matcher,
             String rawLine
     ) {
+        int sourcePort = parseTcpPort(matcher.group(2));
+        if (sourcePort < 0) {
+            return unknown(rawLine);
+        }
+
         return new AuthEvent(
                 timestamp,
                 pid,
@@ -369,10 +385,24 @@ public final class AuthLogParser {
                 null,
                 false,
                 matcher.group(1),
-                Integer.parseInt(matcher.group(2)),
+                sourcePort,
                 matcher.group(3),
                 rawLine
         );
+    }
+
+    private int parsePositiveInt(String raw) {
+        try {
+            int value = Integer.parseInt(raw);
+            return value > 0 ? value : -1;
+        } catch (NumberFormatException e) {
+            return -1;
+        }
+    }
+
+    private int parseTcpPort(String raw) {
+        int port = parsePositiveInt(raw);
+        return (port >= 1 && port <= 65535) ? port : -1;
     }
 
     private String extractPamUsername(String text) {

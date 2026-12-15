@@ -2,6 +2,7 @@ package io.github.miguelpereira.logtriage.detection;
 
 import io.github.miguelpereira.logtriage.parser.AuthEvent;
 
+import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
@@ -15,11 +16,19 @@ public final class CausalReplayEngine {
         CausalContext context = new CausalContext();
         List<PolicyAction> emittedActions = new ArrayList<>();
         List<StepOutcome> outcomes = new ArrayList<>();
+        Instant lastTimestamp = null;
 
         for (AuthEvent event : events) {
             if (event == null || event.timestamp() == null) {
                 continue;
             }
+            if (lastTimestamp != null && event.timestamp().isBefore(lastTimestamp)) {
+                throw new IllegalArgumentException(
+                        "Out-of-order event timestamp " + event.timestamp() + " after " + lastTimestamp
+                );
+            }
+            lastTimestamp = event.timestamp();
+
             context.advanceTo(event);
             StepOutcome outcome = policy.evaluate(event, context);
             outcomes.add(outcome);

@@ -34,10 +34,10 @@ public final class BehaviouralPolicy implements DetectionPolicy {
         long ipHits = context.ipFailureHitsInWindow(sourceIp, SHORT_WINDOW);
         long accountHits = username != null ? context.accountFailureHitsInWindow(username, SHORT_WINDOW) : 0;
 
-        // Prioridade 1: COMPROMISE_RISK (mesma conta com >= 5 falhas em 600s + login válido)
-        if (username != null
-                && accountHits >= FAILURE_THRESHOLD
-                && context.hasValidLoginOnAccountFromIp(sourceIp, username, LONG_WINDOW)) {
+        // Prioridade 1: COMPROMISE_RISK (>= 5 falhas em 600s SEGUIDAS de login válido na mesma conta)
+        if (isSuccess
+                && username != null
+                && accountHits >= FAILURE_THRESHOLD) {
             List<PolicyAction> actions = new ArrayList<>();
             if (!currentEvent.invalidUser() && !context.isAccountLocked(username)) {
                 actions.add(new PolicyAction.LockAccountAction(now, username, ACTION_DURATION));
@@ -45,8 +45,8 @@ public final class BehaviouralPolicy implements DetectionPolicy {
             return new StepOutcome(ThreatClass.COMPROMISE_RISK, actions);
         }
 
-        // Prioridade 2: MIXED_IP (IP sob ataque/bloqueado, mas com utilizador legítimo limpo em 3600s)
-        boolean hasCleanValidUser = context.hasCleanValidLoginFromIp(
+        // Prioridade 2: MIXED_IP (IP sob ataque/bloqueado, com login válido limpo noutra conta distinta)
+        boolean hasCleanValidUser = context.hasCleanValidLoginOnDistinctAccount(
                 sourceIp, LONG_WINDOW, SHORT_WINDOW, FAILURE_THRESHOLD
         );
         if ((ipHits >= FAILURE_THRESHOLD || context.isIpBlocked(sourceIp)) && hasCleanValidUser) {

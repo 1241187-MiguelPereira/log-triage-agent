@@ -14,8 +14,13 @@ public sealed interface PolicyAction
     record BlockIpAction(Instant timestamp, String sourceIp, Duration duration) implements PolicyAction {
         public BlockIpAction {
             Objects.requireNonNull(timestamp, "timestamp");
-            Objects.requireNonNull(sourceIp, "sourceIp");
+            if (sourceIp == null || sourceIp.isBlank()) {
+                throw new IllegalArgumentException("sourceIp must not be blank");
+            }
             Objects.requireNonNull(duration, "duration");
+            if (duration.isNegative() || duration.isZero()) {
+                throw new IllegalArgumentException("duration must be positive");
+            }
         }
 
         public Instant expiresAt() {
@@ -26,16 +31,25 @@ public sealed interface PolicyAction
     record UnblockIpAction(Instant timestamp, String sourceIp, String reason) implements PolicyAction {
         public UnblockIpAction {
             Objects.requireNonNull(timestamp, "timestamp");
-            Objects.requireNonNull(sourceIp, "sourceIp");
-            Objects.requireNonNull(reason, "reason");
+            if (sourceIp == null || sourceIp.isBlank()) {
+                throw new IllegalArgumentException("sourceIp must not be blank");
+            }
+            if (reason == null || reason.isBlank()) {
+                throw new IllegalArgumentException("reason must not be blank");
+            }
         }
     }
 
     record LockAccountAction(Instant timestamp, String username, Duration duration) implements PolicyAction {
         public LockAccountAction {
             Objects.requireNonNull(timestamp, "timestamp");
-            Objects.requireNonNull(username, "username");
+            if (username == null || username.isBlank()) {
+                throw new IllegalArgumentException("username must not be blank");
+            }
             Objects.requireNonNull(duration, "duration");
+            if (duration.isNegative() || duration.isZero()) {
+                throw new IllegalArgumentException("duration must be positive");
+            }
         }
 
         public Instant expiresAt() {
