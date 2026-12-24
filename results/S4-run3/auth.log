@@ -1,0 +1,20 @@
+2026-12-24T19:51:15.205175+00:00 victim sshd[1]: Server listening on 0.0.0.0 port 22.
+2026-12-24T19:51:15.205202+00:00 victim sshd[1]: Server listening on :: port 22.
+2026-12-24T19:51:15.557485+00:00 victim sshd[18]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=172.28.2.254  user=targetuser
+2026-12-24T19:51:18.015227+00:00 victim sshd[18]: Failed password for targetuser from 172.28.2.254 port 54796 ssh2
+2026-12-24T19:51:18.507427+00:00 victim sshd[18]: Connection closed by authenticating user targetuser 172.28.2.254 port 54796 [preauth]
+2026-12-24T19:53:55.838909+00:00 victim sshd[20]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=172.28.2.254  user=targetuser
+2026-12-24T19:53:57.930031+00:00 victim sshd[20]: Failed password for targetuser from 172.28.2.254 port 44098 ssh2
+2026-12-24T19:53:58.789292+00:00 victim sshd[20]: Connection closed by authenticating user targetuser 172.28.2.254 port 44098 [preauth]
+2026-12-24T19:56:36.128686+00:00 victim sshd[22]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=172.28.2.254  user=targetuser
+2026-12-24T19:56:37.653086+00:00 victim sshd[22]: Failed password for targetuser from 172.28.2.254 port 52684 ssh2
+2026-12-24T19:56:39.078169+00:00 victim sshd[22]: Connection closed by authenticating user targetuser 172.28.2.254 port 52684 [preauth]
+2026-12-24T19:59:15.415010+00:00 victim sshd[24]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=172.28.2.254  user=targetuser
+2026-12-24T19:59:18.103218+00:00 victim sshd[24]: Failed password for targetuser from 172.28.2.254 port 47626 ssh2
+2026-12-24T19:59:18.364147+00:00 victim sshd[24]: Connection closed by authenticating user targetuser 172.28.2.254 port 47626 [preauth]
+2026-12-24T20:01:55.695001+00:00 victim sshd[26]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=172.28.2.254  user=targetuser
+2026-12-24T20:01:58.012302+00:00 victim sshd[26]: Failed password for targetuser from 172.28.2.254 port 42838 ssh2
+2026-12-24T20:01:58.646675+00:00 victim sshd[26]: Connection closed by authenticating user targetuser 172.28.2.254 port 42838 [preauth]
+2026-12-24T20:04:35.985223+00:00 victim sshd[28]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=172.28.2.254  user=targetuser
+2026-12-24T20:04:37.935894+00:00 victim sshd[28]: Failed password for targetuser from 172.28.2.254 port 58730 ssh2
+2026-12-24T20:04:38.934119+00:00 victim sshd[28]: Connection closed by authenticating user targetuser 172.28.2.254 port 58730 [preauth]

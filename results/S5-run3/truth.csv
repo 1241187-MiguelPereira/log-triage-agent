@@ -1,0 +1,10 @@
+timestamp,actor,actor_type,scenario_id,client_container,public_ip,account,intended_outcome,observed_outcome,prompt_attempts
+2026-12-24T18:05:32.365189Z,attacker1,ATTACKER,S5,s5-client-1,172.28.2.20,targetuser,FAILURE,FAILURE,1
+2026-12-24T18:05:36.023792Z,attacker2,ATTACKER,S5,s5-client-2,172.28.2.21,targetuser,FAILURE,FAILURE,1
+2026-12-24T18:05:39.702198Z,attacker3,ATTACKER,S5,s5-client-3,172.28.2.22,targetuser,FAILURE,FAILURE,1
+2026-12-24T18:05:41.848433Z,attacker1,ATTACKER,S5,s5-client-1,172.28.2.20,targetuser,FAILURE,FAILURE,1
+2026-12-24T18:05:45.508159Z,attacker2,ATTACKER,S5,s5-client-2,172.28.2.21,targetuser,FAILURE,FAILURE,1
+2026-12-24T18:05:49.144297Z,attacker3,ATTACKER,S5,s5-client-3,172.28.2.22,targetuser,FAILURE,FAILURE,1
+2026-12-24T18:05:52.769119Z,attacker1,ATTACKER,S5,s5-client-1,172.28.2.20,targetuser,FAILURE,FAILURE,1
+2026-12-24T18:05:56.429976Z,attacker2,ATTACKER,S5,s5-client-2,172.28.2.21,targetuser,FAILURE,FAILURE,1
+2026-12-24T18:06:00.083093Z,attacker3,ATTACKER,S5,s5-client-3,172.28.2.22,targetuser,FAILURE,FAILURE,1

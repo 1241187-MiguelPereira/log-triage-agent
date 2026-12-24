@@ -1,0 +1,14 @@
+{
+  "scenario_id": "S2",
+  "config_id": "S2-t4",
+  "run_index": 5,
+  "seed": 2045,
+  "hydra_tasks": 4,
+  "threads": 4,
+  "recorded_at_utc": "2026-12-24T17:53:34.289328Z",
+  "victim_image_id": "sha256:26f34352cbf4721c7e8e452b3460c84aae016e27e3e553d7a80edeaacc6924cd",
+  "client_image_id": "sha256:856191558accb3e41d6added39f05affd830bd30bc2d02c95f9bef7149d736f4",
+  "openssh_version": "openssh-server 1:9.2p1-2+deb12u10",
+  "hydra_version": "Hydra v9.5 (c) 2023 by van Hauser/THC & David Maciejak - Please do not use in military or secret service organizations, or for illegal purposes (this is non-binding, these *** ignore laws and ethics anyway).",
+  "java_version": "openjdk version \"21.0.7\" 2025-04-15 LTS"
+}

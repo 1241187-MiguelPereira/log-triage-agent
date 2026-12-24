@@ -1,0 +1,128 @@
+2026-12-24T17:48:52.920223+00:00 victim sshd[1]: Server listening on 0.0.0.0 port 22.
+2026-12-24T17:48:52.920267+00:00 victim sshd[1]: Server listening on :: port 22.
+2026-12-24T17:48:53.329310+00:00 victim sshd[18]: Received disconnect from 172.28.2.254 port 53276:11: Bye Bye [preauth]
+2026-12-24T17:48:53.329341+00:00 victim sshd[18]: Disconnected from authenticating user root 172.28.2.254 port 53276 [preauth]
+2026-12-24T17:48:53.623117+00:00 victim sshd[23]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=172.28.2.254  user=root
+2026-12-24T17:48:53.623126+00:00 victim sshd[21]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=172.28.2.254  user=root
+2026-12-24T17:48:53.623253+00:00 victim sshd[22]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=172.28.2.254  user=root
+2026-12-24T17:48:53.623362+00:00 victim sshd[20]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=172.28.2.254  user=root
+2026-12-24T17:48:55.483689+00:00 victim sshd[21]: Failed password for root from 172.28.2.254 port 53296 ssh2
+2026-12-24T17:48:55.483933+00:00 victim sshd[20]: Failed password for root from 172.28.2.254 port 53292 ssh2
+2026-12-24T17:48:55.483942+00:00 victim sshd[23]: Failed password for root from 172.28.2.254 port 53310 ssh2
+2026-12-24T17:48:55.484480+00:00 victim sshd[22]: Failed password for root from 172.28.2.254 port 53308 ssh2
+2026-12-24T17:48:58.139724+00:00 victim sshd[23]: Failed password for root from 172.28.2.254 port 53310 ssh2
+2026-12-24T17:48:58.139802+00:00 victim sshd[21]: Failed password for root from 172.28.2.254 port 53296 ssh2
+2026-12-24T17:48:58.150857+00:00 victim sshd[20]: Failed password for root from 172.28.2.254 port 53292 ssh2
+2026-12-24T17:48:58.150866+00:00 victim sshd[22]: Failed password for root from 172.28.2.254 port 53308 ssh2
+2026-12-24T17:49:01.453966+00:00 victim sshd[23]: Failed password for root from 172.28.2.254 port 53310 ssh2
+2026-12-24T17:49:01.454914+00:00 victim sshd[21]: Failed password for root from 172.28.2.254 port 53296 ssh2
+2026-12-24T17:49:01.464426+00:00 victim sshd[22]: Failed password for root from 172.28.2.254 port 53308 ssh2
+2026-12-24T17:49:01.464798+00:00 victim sshd[20]: Failed password for root from 172.28.2.254 port 53292 ssh2
+2026-12-24T17:49:03.444182+00:00 victim sshd[23]: Failed password for root from 172.28.2.254 port 53310 ssh2
+2026-12-24T17:49:03.444545+00:00 victim sshd[21]: Failed password for root from 172.28.2.254 port 53296 ssh2
+2026-12-24T17:49:03.453897+00:00 victim sshd[20]: Failed password for root from 172.28.2.254 port 53292 ssh2
+2026-12-24T17:49:03.453926+00:00 victim sshd[22]: Failed password for root from 172.28.2.254 port 53308 ssh2
+2026-12-24T17:49:05.768960+00:00 victim sshd[21]: Failed password for root from 172.28.2.254 port 53296 ssh2
+2026-12-24T17:49:05.777916+00:00 victim sshd[23]: Failed password for root from 172.28.2.254 port 53310 ssh2
+2026-12-24T17:49:05.778702+00:00 victim sshd[20]: Failed password for root from 172.28.2.254 port 53292 ssh2
+2026-12-24T17:49:05.778744+00:00 victim sshd[22]: Failed password for root from 172.28.2.254 port 53308 ssh2
+2026-12-24T17:49:07.757954+00:00 victim sshd[21]: Failed password for root from 172.28.2.254 port 53296 ssh2
+2026-12-24T17:49:07.767896+00:00 victim sshd[23]: Failed password for root from 172.28.2.254 port 53310 ssh2
+2026-12-24T17:49:07.767939+00:00 victim sshd[22]: Failed password for root from 172.28.2.254 port 53308 ssh2
+2026-12-24T17:49:07.768119+00:00 victim sshd[20]: Failed password for root from 172.28.2.254 port 53292 ssh2
+2026-12-24T17:49:07.964633+00:00 victim sshd[21]: error: maximum authentication attempts exceeded for root from 172.28.2.254 port 53296 ssh2 [preauth]
+2026-12-24T17:49:07.964721+00:00 victim sshd[21]: Disconnecting authenticating user root 172.28.2.254 port 53296: Too many authentication failures [preauth]
+2026-12-24T17:49:07.966093+00:00 victim sshd[21]: PAM 5 more authentication failures; logname= uid=0 euid=0 tty=ssh ruser= rhost=172.28.2.254  user=root
+2026-12-24T17:49:07.966109+00:00 victim sshd[21]: PAM service(sshd) ignoring max retries; 6 > 3
+2026-12-24T17:49:07.974354+00:00 victim sshd[23]: error: maximum authentication attempts exceeded for root from 172.28.2.254 port 53310 ssh2 [preauth]
+2026-12-24T17:49:07.974393+00:00 victim sshd[22]: error: maximum authentication attempts exceeded for root from 172.28.2.254 port 53308 ssh2 [preauth]
+2026-12-24T17:49:07.974398+00:00 victim sshd[23]: Disconnecting authenticating user root 172.28.2.254 port 53310: Too many authentication failures [preauth]
+2026-12-24T17:49:07.974431+00:00 victim sshd[22]: Disconnecting authenticating user root 172.28.2.254 port 53308: Too many authentication failures [preauth]
+2026-12-24T17:49:07.974653+00:00 victim sshd[20]: error: maximum authentication attempts exceeded for root from 172.28.2.254 port 53292 ssh2 [preauth]
+2026-12-24T17:49:07.974738+00:00 victim sshd[20]: Disconnecting authenticating user root 172.28.2.254 port 53292: Too many authentication failures [preauth]
+2026-12-24T17:49:07.975064+00:00 victim sshd[22]: PAM 5 more authentication failures; logname= uid=0 euid=0 tty=ssh ruser= rhost=172.28.2.254  user=root
+2026-12-24T17:49:07.975071+00:00 victim sshd[22]: PAM service(sshd) ignoring max retries; 6 > 3
+2026-12-24T17:49:07.975228+00:00 victim sshd[23]: PAM 5 more authentication failures; logname= uid=0 euid=0 tty=ssh ruser= rhost=172.28.2.254  user=root
+2026-12-24T17:49:07.975246+00:00 victim sshd[23]: PAM service(sshd) ignoring max retries; 6 > 3
+2026-12-24T17:49:07.975554+00:00 victim sshd[20]: PAM 5 more authentication failures; logname= uid=0 euid=0 tty=ssh ruser= rhost=172.28.2.254  user=root
+2026-12-24T17:49:07.975560+00:00 victim sshd[20]: PAM service(sshd) ignoring max retries; 6 > 3
+2026-12-24T17:49:38.022055+00:00 victim sshd[28]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=172.28.2.254  user=root
+2026-12-24T17:49:38.030606+00:00 victim sshd[31]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=172.28.2.254  user=root
+2026-12-24T17:49:38.034947+00:00 victim sshd[30]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=172.28.2.254  user=root
+2026-12-24T17:49:38.035832+00:00 victim sshd[29]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=172.28.2.254  user=root
+2026-12-24T17:49:39.728048+00:00 victim sshd[28]: Failed password for root from 172.28.2.254 port 33120 ssh2
+2026-12-24T17:49:39.736401+00:00 victim sshd[31]: Failed password for root from 172.28.2.254 port 33146 ssh2
+2026-12-24T17:49:39.740824+00:00 victim sshd[30]: Failed password for root from 172.28.2.254 port 33144 ssh2
+2026-12-24T17:49:39.740869+00:00 victim sshd[29]: Failed password for root from 172.28.2.254 port 33136 ssh2
+2026-12-24T17:49:41.716798+00:00 victim sshd[28]: Failed password for root from 172.28.2.254 port 33120 ssh2
+2026-12-24T17:49:41.727704+00:00 victim sshd[31]: Failed password for root from 172.28.2.254 port 33146 ssh2
+2026-12-24T17:49:41.736841+00:00 victim sshd[30]: Failed password for root from 172.28.2.254 port 33144 ssh2
+2026-12-24T17:49:41.737742+00:00 victim sshd[29]: Failed password for root from 172.28.2.254 port 33136 ssh2
+2026-12-24T17:49:44.041927+00:00 victim sshd[28]: Failed password for root from 172.28.2.254 port 33120 ssh2
+2026-12-24T17:49:44.051834+00:00 victim sshd[31]: Failed password for root from 172.28.2.254 port 33146 ssh2
+2026-12-24T17:49:44.062052+00:00 victim sshd[30]: Failed password for root from 172.28.2.254 port 33144 ssh2
+2026-12-24T17:49:44.062369+00:00 victim sshd[29]: Failed password for root from 172.28.2.254 port 33136 ssh2
+2026-12-24T17:49:46.367377+00:00 victim sshd[28]: Failed password for root from 172.28.2.254 port 33120 ssh2
+2026-12-24T17:49:46.376888+00:00 victim sshd[31]: Failed password for root from 172.28.2.254 port 33146 ssh2
+2026-12-24T17:49:46.387096+00:00 victim sshd[30]: Failed password for root from 172.28.2.254 port 33144 ssh2
+2026-12-24T17:49:46.387574+00:00 victim sshd[29]: Failed password for root from 172.28.2.254 port 33136 ssh2
+2026-12-24T17:49:50.013345+00:00 victim sshd[28]: Failed password for root from 172.28.2.254 port 33120 ssh2
+2026-12-24T17:49:50.022830+00:00 victim sshd[31]: Failed password for root from 172.28.2.254 port 33146 ssh2
+2026-12-24T17:49:50.033436+00:00 victim sshd[30]: Failed password for root from 172.28.2.254 port 33144 ssh2
+2026-12-24T17:49:50.033652+00:00 victim sshd[29]: Failed password for root from 172.28.2.254 port 33136 ssh2
+2026-12-24T17:49:52.000804+00:00 victim sshd[28]: Failed password for root from 172.28.2.254 port 33120 ssh2
+2026-12-24T17:49:52.012872+00:00 victim sshd[31]: Failed password for root from 172.28.2.254 port 33146 ssh2
+2026-12-24T17:49:52.021768+00:00 victim sshd[30]: Failed password for root from 172.28.2.254 port 33144 ssh2
+2026-12-24T17:49:52.022799+00:00 victim sshd[29]: Failed password for root from 172.28.2.254 port 33136 ssh2
+2026-12-24T17:49:52.364362+00:00 victim sshd[28]: error: maximum authentication attempts exceeded for root from 172.28.2.254 port 33120 ssh2 [preauth]
+2026-12-24T17:49:52.364441+00:00 victim sshd[28]: Disconnecting authenticating user root 172.28.2.254 port 33120: Too many authentication failures [preauth]
+2026-12-24T17:49:52.365981+00:00 victim sshd[28]: PAM 5 more authentication failures; logname= uid=0 euid=0 tty=ssh ruser= rhost=172.28.2.254  user=root
+2026-12-24T17:49:52.365997+00:00 victim sshd[28]: PAM service(sshd) ignoring max retries; 6 > 3
+2026-12-24T17:49:52.374593+00:00 victim sshd[31]: error: maximum authentication attempts exceeded for root from 172.28.2.254 port 33146 ssh2 [preauth]
+2026-12-24T17:49:52.374628+00:00 victim sshd[31]: Disconnecting authenticating user root 172.28.2.254 port 33146: Too many authentication failures [preauth]
+2026-12-24T17:49:52.375459+00:00 victim sshd[31]: PAM 5 more authentication failures; logname= uid=0 euid=0 tty=ssh ruser= rhost=172.28.2.254  user=root
+2026-12-24T17:49:52.375474+00:00 victim sshd[31]: PAM service(sshd) ignoring max retries; 6 > 3
+2026-12-24T17:49:52.385049+00:00 victim sshd[29]: error: maximum authentication attempts exceeded for root from 172.28.2.254 port 33136 ssh2 [preauth]
+2026-12-24T17:49:52.385131+00:00 victim sshd[29]: Disconnecting authenticating user root 172.28.2.254 port 33136: Too many authentication failures [preauth]
+2026-12-24T17:49:52.385315+00:00 victim sshd[30]: error: maximum authentication attempts exceeded for root from 172.28.2.254 port 33144 ssh2 [preauth]
+2026-12-24T17:49:52.385368+00:00 victim sshd[30]: Disconnecting authenticating user root 172.28.2.254 port 33144: Too many authentication failures [preauth]
+2026-12-24T17:49:52.385574+00:00 victim sshd[30]: PAM 5 more authentication failures; logname= uid=0 euid=0 tty=ssh ruser= rhost=172.28.2.254  user=root
+2026-12-24T17:49:52.385585+00:00 victim sshd[30]: PAM service(sshd) ignoring max retries; 6 > 3
+2026-12-24T17:49:52.386135+00:00 victim sshd[29]: PAM 5 more authentication failures; logname= uid=0 euid=0 tty=ssh ruser= rhost=172.28.2.254  user=root
+2026-12-24T17:49:52.386152+00:00 victim sshd[29]: PAM service(sshd) ignoring max retries; 6 > 3
+2026-12-24T17:50:22.424439+00:00 victim sshd[36]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=172.28.2.254  user=root
+2026-12-24T17:50:22.432902+00:00 victim sshd[37]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=172.28.2.254  user=root
+2026-12-24T17:50:22.441421+00:00 victim sshd[40]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=172.28.2.254  user=root
+2026-12-24T17:50:22.441585+00:00 victim sshd[39]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=172.28.2.254  user=root
+2026-12-24T17:50:24.170693+00:00 victim sshd[36]: Failed password for root from 172.28.2.254 port 39264 ssh2
+2026-12-24T17:50:24.179195+00:00 victim sshd[37]: Failed password for root from 172.28.2.254 port 39270 ssh2
+2026-12-24T17:50:24.186778+00:00 victim sshd[40]: Failed password for root from 172.28.2.254 port 39296 ssh2
+2026-12-24T17:50:24.187679+00:00 victim sshd[39]: Failed password for root from 172.28.2.254 port 39282 ssh2
+2026-12-24T17:50:26.159826+00:00 victim sshd[36]: Failed password for root from 172.28.2.254 port 39264 ssh2
+2026-12-24T17:50:26.170006+00:00 victim sshd[37]: Failed password for root from 172.28.2.254 port 39270 ssh2
+2026-12-24T17:50:26.180267+00:00 victim sshd[40]: Failed password for root from 172.28.2.254 port 39296 ssh2
+2026-12-24T17:50:26.180303+00:00 victim sshd[39]: Failed password for root from 172.28.2.254 port 39282 ssh2
+2026-12-24T17:50:28.819843+00:00 victim sshd[36]: Failed password for root from 172.28.2.254 port 39264 ssh2
+2026-12-24T17:50:28.829662+00:00 victim sshd[37]: Failed password for root from 172.28.2.254 port 39270 ssh2
+2026-12-24T17:50:28.840597+00:00 victim sshd[40]: Failed password for root from 172.28.2.254 port 39296 ssh2
+2026-12-24T17:50:28.840735+00:00 victim sshd[39]: Failed password for root from 172.28.2.254 port 39282 ssh2
+2026-12-24T17:50:32.797577+00:00 victim sshd[36]: Failed password for root from 172.28.2.254 port 39264 ssh2
+2026-12-24T17:50:32.807893+00:00 victim sshd[37]: Failed password for root from 172.28.2.254 port 39270 ssh2
+2026-12-24T17:50:32.815798+00:00 victim sshd[39]: Failed password for root from 172.28.2.254 port 39282 ssh2
+2026-12-24T17:50:32.818179+00:00 victim sshd[40]: Failed password for root from 172.28.2.254 port 39296 ssh2
+2026-12-24T17:50:36.443718+00:00 victim sshd[36]: Failed password for root from 172.28.2.254 port 39264 ssh2
+2026-12-24T17:50:36.452668+00:00 victim sshd[37]: Failed password for root from 172.28.2.254 port 39270 ssh2
+2026-12-24T17:50:36.463459+00:00 victim sshd[39]: Failed password for root from 172.28.2.254 port 39282 ssh2
+2026-12-24T17:50:36.463735+00:00 victim sshd[40]: Failed password for root from 172.28.2.254 port 39296 ssh2
+2026-12-24T17:50:36.767785+00:00 victim sshd[36]: Connection closed by authenticating user root 172.28.2.254 port 39264 [preauth]
+2026-12-24T17:50:36.768554+00:00 victim sshd[36]: PAM 4 more authentication failures; logname= uid=0 euid=0 tty=ssh ruser= rhost=172.28.2.254  user=root
+2026-12-24T17:50:36.768561+00:00 victim sshd[36]: PAM service(sshd) ignoring max retries; 5 > 3
+2026-12-24T17:50:36.777296+00:00 victim sshd[37]: Connection closed by authenticating user root 172.28.2.254 port 39270 [preauth]
+2026-12-24T17:50:36.778165+00:00 victim sshd[37]: PAM 4 more authentication failures; logname= uid=0 euid=0 tty=ssh ruser= rhost=172.28.2.254  user=root
+2026-12-24T17:50:36.778178+00:00 victim sshd[37]: PAM service(sshd) ignoring max retries; 5 > 3
+2026-12-24T17:50:36.787025+00:00 victim sshd[39]: Connection closed by authenticating user root 172.28.2.254 port 39282 [preauth]
+2026-12-24T17:50:36.787561+00:00 victim sshd[39]: PAM 4 more authentication failures; logname= uid=0 euid=0 tty=ssh ruser= rhost=172.28.2.254  user=root
+2026-12-24T17:50:36.787568+00:00 victim sshd[39]: PAM service(sshd) ignoring max retries; 5 > 3
+2026-12-24T17:50:36.788338+00:00 victim sshd[40]: Connection closed by authenticating user root 172.28.2.254 port 39296 [preauth]
+2026-12-24T17:50:36.788948+00:00 victim sshd[40]: PAM 4 more authentication failures; logname= uid=0 euid=0 tty=ssh ruser= rhost=172.28.2.254  user=root
+2026-12-24T17:50:36.788960+00:00 victim sshd[40]: PAM service(sshd) ignoring max retries; 5 > 3

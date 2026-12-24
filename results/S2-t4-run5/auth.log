@@ -1,0 +1,181 @@
+2026-12-24T17:53:34.156973+00:00 victim sshd[1]: Server listening on 0.0.0.0 port 22.
+2026-12-24T17:53:34.157033+00:00 victim sshd[1]: Server listening on :: port 22.
+2026-12-24T17:53:34.576812+00:00 victim sshd[18]: Invalid user enum01 from 172.28.2.254 port 34706
+2026-12-24T17:53:34.583233+00:00 victim sshd[18]: Received disconnect from 172.28.2.254 port 34706:11: Bye Bye [preauth]
+2026-12-24T17:53:34.583268+00:00 victim sshd[18]: Disconnected from invalid user enum01 172.28.2.254 port 34706 [preauth]
+2026-12-24T17:53:34.871913+00:00 victim sshd[22]: Invalid user enum02 from 172.28.2.254 port 34724
+2026-12-24T17:53:34.871915+00:00 victim sshd[23]: Invalid user enum04 from 172.28.2.254 port 34732
+2026-12-24T17:53:34.872059+00:00 victim sshd[21]: Invalid user enum03 from 172.28.2.254 port 34722
+2026-12-24T17:53:34.876367+00:00 victim sshd[23]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-24T17:53:34.876414+00:00 victim sshd[23]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=172.28.2.254 
+2026-12-24T17:53:34.877212+00:00 victim sshd[20]: Invalid user enum01 from 172.28.2.254 port 34714
+2026-12-24T17:53:34.880053+00:00 victim sshd[22]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-24T17:53:34.880079+00:00 victim sshd[22]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=172.28.2.254 
+2026-12-24T17:53:34.880402+00:00 victim sshd[21]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-24T17:53:34.880428+00:00 victim sshd[21]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=172.28.2.254 
+2026-12-24T17:53:34.884397+00:00 victim sshd[20]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-24T17:53:34.884436+00:00 victim sshd[20]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=172.28.2.254 
+2026-12-24T17:53:35.980068+00:00 victim sshd[23]: Failed password for invalid user enum04 from 172.28.2.254 port 34732 ssh2
+2026-12-24T17:53:35.982656+00:00 victim sshd[22]: Failed password for invalid user enum02 from 172.28.2.254 port 34724 ssh2
+2026-12-24T17:53:35.983635+00:00 victim sshd[21]: Failed password for invalid user enum03 from 172.28.2.254 port 34722 ssh2
+2026-12-24T17:53:35.988209+00:00 victim sshd[20]: Failed password for invalid user enum01 from 172.28.2.254 port 34714 ssh2
+2026-12-24T17:53:36.009679+00:00 victim sshd[22]: Received disconnect from 172.28.2.254 port 34724:11: Bye Bye [preauth]
+2026-12-24T17:53:36.009744+00:00 victim sshd[22]: Disconnected from invalid user enum02 172.28.2.254 port 34724 [preauth]
+2026-12-24T17:53:36.034989+00:00 victim sshd[21]: Received disconnect from 172.28.2.254 port 34722:11: Bye Bye [preauth]
+2026-12-24T17:53:36.035018+00:00 victim sshd[21]: Disconnected from invalid user enum03 172.28.2.254 port 34722 [preauth]
+2026-12-24T17:53:36.078818+00:00 victim sshd[28]: Invalid user enum05 from 172.28.2.254 port 34740
+2026-12-24T17:53:36.084973+00:00 victim sshd[28]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-24T17:53:36.085009+00:00 victim sshd[28]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=172.28.2.254 
+2026-12-24T17:53:36.102243+00:00 victim sshd[30]: Invalid user enum06 from 172.28.2.254 port 34752
+2026-12-24T17:53:36.109400+00:00 victim sshd[30]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-24T17:53:36.109430+00:00 victim sshd[30]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=172.28.2.254 
+2026-12-24T17:53:36.188209+00:00 victim sshd[23]: Received disconnect from 172.28.2.254 port 34732:11: Bye Bye [preauth]
+2026-12-24T17:53:36.188263+00:00 victim sshd[23]: Disconnected from invalid user enum04 172.28.2.254 port 34732 [preauth]
+2026-12-24T17:53:36.255006+00:00 victim sshd[32]: Invalid user enum07 from 172.28.2.254 port 34760
+2026-12-24T17:53:36.260116+00:00 victim sshd[32]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-24T17:53:36.260142+00:00 victim sshd[32]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=172.28.2.254 
+2026-12-24T17:53:36.814627+00:00 victim sshd[20]: Received disconnect from 172.28.2.254 port 34714:11: Bye Bye [preauth]
+2026-12-24T17:53:36.814697+00:00 victim sshd[20]: Disconnected from invalid user enum01 172.28.2.254 port 34714 [preauth]
+2026-12-24T17:53:36.884994+00:00 victim sshd[34]: Invalid user enum08 from 172.28.2.254 port 34768
+2026-12-24T17:53:36.892875+00:00 victim sshd[34]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-24T17:53:36.892907+00:00 victim sshd[34]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=172.28.2.254 
+2026-12-24T17:53:38.131965+00:00 victim sshd[28]: Failed password for invalid user enum05 from 172.28.2.254 port 34740 ssh2
+2026-12-24T17:53:38.156396+00:00 victim sshd[30]: Failed password for invalid user enum06 from 172.28.2.254 port 34752 ssh2
+2026-12-24T17:53:38.173962+00:00 victim sshd[30]: Received disconnect from 172.28.2.254 port 34752:11: Bye Bye [preauth]
+2026-12-24T17:53:38.174022+00:00 victim sshd[30]: Disconnected from invalid user enum06 172.28.2.254 port 34752 [preauth]
+2026-12-24T17:53:38.241951+00:00 victim sshd[36]: Invalid user enum09 from 172.28.2.254 port 34772
+2026-12-24T17:53:38.246979+00:00 victim sshd[36]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-24T17:53:38.247018+00:00 victim sshd[36]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=172.28.2.254 
+2026-12-24T17:53:38.306966+00:00 victim sshd[32]: Failed password for invalid user enum07 from 172.28.2.254 port 34760 ssh2
+2026-12-24T17:53:38.939749+00:00 victim sshd[34]: Failed password for invalid user enum08 from 172.28.2.254 port 34768 ssh2
+2026-12-24T17:53:38.996363+00:00 victim sshd[32]: Received disconnect from 172.28.2.254 port 34760:11: Bye Bye [preauth]
+2026-12-24T17:53:38.996421+00:00 victim sshd[32]: Disconnected from invalid user enum07 172.28.2.254 port 34760 [preauth]
+2026-12-24T17:53:39.067468+00:00 victim sshd[38]: Invalid user enum10 from 172.28.2.254 port 34778
+2026-12-24T17:53:39.074230+00:00 victim sshd[38]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-24T17:53:39.074262+00:00 victim sshd[38]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=172.28.2.254 
+2026-12-24T17:53:39.079482+00:00 victim sshd[34]: Received disconnect from 172.28.2.254 port 34768:11: Bye Bye [preauth]
+2026-12-24T17:53:39.079566+00:00 victim sshd[34]: Disconnected from invalid user enum08 172.28.2.254 port 34768 [preauth]
+2026-12-24T17:53:39.147261+00:00 victim sshd[40]: Invalid user enum11 from 172.28.2.254 port 34784
+2026-12-24T17:53:39.151688+00:00 victim sshd[40]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-24T17:53:39.151722+00:00 victim sshd[40]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=172.28.2.254 
+2026-12-24T17:53:39.749142+00:00 victim sshd[28]: Received disconnect from 172.28.2.254 port 34740:11: Bye Bye [preauth]
+2026-12-24T17:53:39.749175+00:00 victim sshd[28]: Disconnected from invalid user enum05 172.28.2.254 port 34740 [preauth]
+2026-12-24T17:53:39.815029+00:00 victim sshd[42]: Invalid user enum12 from 172.28.2.254 port 34800
+2026-12-24T17:53:39.821247+00:00 victim sshd[42]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-24T17:53:39.821279+00:00 victim sshd[42]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=172.28.2.254 
+2026-12-24T17:53:40.901197+00:00 victim sshd[36]: Failed password for invalid user enum09 from 172.28.2.254 port 34772 ssh2
+2026-12-24T17:53:41.168575+00:00 victim sshd[36]: Received disconnect from 172.28.2.254 port 34772:11: Bye Bye [preauth]
+2026-12-24T17:53:41.168677+00:00 victim sshd[36]: Disconnected from invalid user enum09 172.28.2.254 port 34772 [preauth]
+2026-12-24T17:53:41.235719+00:00 victim sshd[44]: Invalid user enum13 from 172.28.2.254 port 34816
+2026-12-24T17:53:41.242362+00:00 victim sshd[44]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-24T17:53:41.242391+00:00 victim sshd[44]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=172.28.2.254 
+2026-12-24T17:53:41.532784+00:00 victim sshd[38]: Failed password for invalid user enum10 from 172.28.2.254 port 34778 ssh2
+2026-12-24T17:53:41.608926+00:00 victim sshd[40]: Failed password for invalid user enum11 from 172.28.2.254 port 34784 ssh2
+2026-12-24T17:53:41.809786+00:00 victim sshd[40]: Received disconnect from 172.28.2.254 port 34784:11: Bye Bye [preauth]
+2026-12-24T17:53:41.809831+00:00 victim sshd[40]: Disconnected from invalid user enum11 172.28.2.254 port 34784 [preauth]
+2026-12-24T17:53:41.878409+00:00 victim sshd[46]: Invalid user enum14 from 172.28.2.254 port 34828
+2026-12-24T17:53:41.884816+00:00 victim sshd[46]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-24T17:53:41.884855+00:00 victim sshd[46]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=172.28.2.254 
+2026-12-24T17:53:42.278713+00:00 victim sshd[42]: Failed password for invalid user enum12 from 172.28.2.254 port 34800 ssh2
+2026-12-24T17:53:42.972656+00:00 victim sshd[44]: Failed password for invalid user enum13 from 172.28.2.254 port 34816 ssh2
+2026-12-24T17:53:43.054317+00:00 victim sshd[38]: Received disconnect from 172.28.2.254 port 34778:11: Bye Bye [preauth]
+2026-12-24T17:53:43.054359+00:00 victim sshd[38]: Disconnected from invalid user enum10 172.28.2.254 port 34778 [preauth]
+2026-12-24T17:53:43.123713+00:00 victim sshd[48]: Invalid user enum15 from 172.28.2.254 port 34836
+2026-12-24T17:53:43.130401+00:00 victim sshd[48]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-24T17:53:43.130435+00:00 victim sshd[48]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=172.28.2.254 
+2026-12-24T17:53:43.168809+00:00 victim sshd[44]: Received disconnect from 172.28.2.254 port 34816:11: Bye Bye [preauth]
+2026-12-24T17:53:43.168933+00:00 victim sshd[44]: Disconnected from invalid user enum13 172.28.2.254 port 34816 [preauth]
+2026-12-24T17:53:43.238687+00:00 victim sshd[50]: Invalid user enum16 from 172.28.2.254 port 34850
+2026-12-24T17:53:43.243205+00:00 victim sshd[42]: Received disconnect from 172.28.2.254 port 34800:11: Bye Bye [preauth]
+2026-12-24T17:53:43.243235+00:00 victim sshd[42]: Disconnected from invalid user enum12 172.28.2.254 port 34800 [preauth]
+2026-12-24T17:53:43.246933+00:00 victim sshd[50]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-24T17:53:43.246961+00:00 victim sshd[50]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=172.28.2.254 
+2026-12-24T17:53:43.309912+00:00 victim sshd[52]: Invalid user enum17 from 172.28.2.254 port 34852
+2026-12-24T17:53:43.317489+00:00 victim sshd[52]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-24T17:53:43.317532+00:00 victim sshd[52]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=172.28.2.254 
+2026-12-24T17:53:43.615840+00:00 victim sshd[46]: Failed password for invalid user enum14 from 172.28.2.254 port 34828 ssh2
+2026-12-24T17:53:45.340791+00:00 victim sshd[46]: Received disconnect from 172.28.2.254 port 34828:11: Bye Bye [preauth]
+2026-12-24T17:53:45.340857+00:00 victim sshd[46]: Disconnected from invalid user enum14 172.28.2.254 port 34828 [preauth]
+2026-12-24T17:53:45.410025+00:00 victim sshd[54]: Invalid user enum18 from 172.28.2.254 port 53444
+2026-12-24T17:53:45.418272+00:00 victim sshd[54]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-24T17:53:45.418305+00:00 victim sshd[54]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=172.28.2.254 
+2026-12-24T17:53:45.468768+00:00 victim sshd[48]: Failed password for invalid user enum15 from 172.28.2.254 port 34836 ssh2
+2026-12-24T17:53:45.585436+00:00 victim sshd[50]: Failed password for invalid user enum16 from 172.28.2.254 port 34850 ssh2
+2026-12-24T17:53:45.655956+00:00 victim sshd[52]: Failed password for invalid user enum17 from 172.28.2.254 port 34852 ssh2
+2026-12-24T17:53:47.016810+00:00 victim sshd[48]: Received disconnect from 172.28.2.254 port 34836:11: Bye Bye [preauth]
+2026-12-24T17:53:47.016850+00:00 victim sshd[48]: Disconnected from invalid user enum15 172.28.2.254 port 34836 [preauth]
+2026-12-24T17:53:47.085799+00:00 victim sshd[56]: Invalid user enum19 from 172.28.2.254 port 53452
+2026-12-24T17:53:47.094565+00:00 victim sshd[56]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-24T17:53:47.094611+00:00 victim sshd[56]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=172.28.2.254 
+2026-12-24T17:53:47.293760+00:00 victim sshd[52]: Received disconnect from 172.28.2.254 port 34852:11: Bye Bye [preauth]
+2026-12-24T17:53:47.293796+00:00 victim sshd[52]: Disconnected from invalid user enum17 172.28.2.254 port 34852 [preauth]
+2026-12-24T17:53:47.361144+00:00 victim sshd[58]: Invalid user enum20 from 172.28.2.254 port 53458
+2026-12-24T17:53:47.367484+00:00 victim sshd[58]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-24T17:53:47.367538+00:00 victim sshd[58]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=172.28.2.254 
+2026-12-24T17:53:47.700726+00:00 victim sshd[54]: Failed password for invalid user enum18 from 172.28.2.254 port 53444 ssh2
+2026-12-24T17:53:47.877738+00:00 victim sshd[50]: Received disconnect from 172.28.2.254 port 34850:11: Bye Bye [preauth]
+2026-12-24T17:53:47.877825+00:00 victim sshd[50]: Disconnected from invalid user enum16 172.28.2.254 port 34850 [preauth]
+2026-12-24T17:53:47.945043+00:00 victim sshd[60]: Invalid user enum21 from 172.28.2.254 port 53468
+2026-12-24T17:53:47.951245+00:00 victim sshd[60]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-24T17:53:47.951278+00:00 victim sshd[60]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=172.28.2.254 
+2026-12-24T17:53:49.315891+00:00 victim sshd[56]: Failed password for invalid user enum19 from 172.28.2.254 port 53452 ssh2
+2026-12-24T17:53:49.390458+00:00 victim sshd[56]: Received disconnect from 172.28.2.254 port 53452:11: Bye Bye [preauth]
+2026-12-24T17:53:49.390509+00:00 victim sshd[56]: Disconnected from invalid user enum19 172.28.2.254 port 53452 [preauth]
+2026-12-24T17:53:49.458033+00:00 victim sshd[62]: Invalid user enum22 from 172.28.2.254 port 53484
+2026-12-24T17:53:49.466651+00:00 victim sshd[62]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-24T17:53:49.466685+00:00 victim sshd[62]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=172.28.2.254 
+2026-12-24T17:53:49.590167+00:00 victim sshd[58]: Failed password for invalid user enum20 from 172.28.2.254 port 53458 ssh2
+2026-12-24T17:53:49.957680+00:00 victim sshd[54]: Received disconnect from 172.28.2.254 port 53444:11: Bye Bye [preauth]
+2026-12-24T17:53:49.957740+00:00 victim sshd[54]: Disconnected from invalid user enum18 172.28.2.254 port 53444 [preauth]
+2026-12-24T17:53:50.025092+00:00 victim sshd[64]: Invalid user enum23 from 172.28.2.254 port 53496
+2026-12-24T17:53:50.032124+00:00 victim sshd[64]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-24T17:53:50.032156+00:00 victim sshd[64]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=172.28.2.254 
+2026-12-24T17:53:50.173769+00:00 victim sshd[60]: Failed password for invalid user enum21 from 172.28.2.254 port 53468 ssh2
+2026-12-24T17:53:50.837656+00:00 victim sshd[58]: Received disconnect from 172.28.2.254 port 53458:11: Bye Bye [preauth]
+2026-12-24T17:53:50.837725+00:00 victim sshd[58]: Disconnected from invalid user enum20 172.28.2.254 port 53458 [preauth]
+2026-12-24T17:53:50.906812+00:00 victim sshd[66]: Invalid user enum24 from 172.28.2.254 port 53502
+2026-12-24T17:53:50.912659+00:00 victim sshd[66]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-24T17:53:50.912689+00:00 victim sshd[66]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=172.28.2.254 
+2026-12-24T17:53:51.635955+00:00 victim sshd[60]: Received disconnect from 172.28.2.254 port 53468:11: Bye Bye [preauth]
+2026-12-24T17:53:51.636034+00:00 victim sshd[60]: Disconnected from invalid user enum21 172.28.2.254 port 53468 [preauth]
+2026-12-24T17:53:51.705132+00:00 victim sshd[68]: Invalid user enum25 from 172.28.2.254 port 53518
+2026-12-24T17:53:51.711763+00:00 victim sshd[68]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-24T17:53:51.711803+00:00 victim sshd[68]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=172.28.2.254 
+2026-12-24T17:53:51.965140+00:00 victim sshd[62]: Failed password for invalid user enum22 from 172.28.2.254 port 53484 ssh2
+2026-12-24T17:53:52.666193+00:00 victim sshd[64]: Failed password for invalid user enum23 from 172.28.2.254 port 53496 ssh2
+2026-12-24T17:53:53.546744+00:00 victim sshd[66]: Failed password for invalid user enum24 from 172.28.2.254 port 53502 ssh2
+2026-12-24T17:53:54.000233+00:00 victim sshd[64]: Received disconnect from 172.28.2.254 port 53496:11: Bye Bye [preauth]
+2026-12-24T17:53:54.000394+00:00 victim sshd[64]: Disconnected from invalid user enum23 172.28.2.254 port 53496 [preauth]
+2026-12-24T17:53:54.054701+00:00 victim sshd[62]: Received disconnect from 172.28.2.254 port 53484:11: Bye Bye [preauth]
+2026-12-24T17:53:54.054743+00:00 victim sshd[62]: Disconnected from invalid user enum22 172.28.2.254 port 53484 [preauth]
+2026-12-24T17:53:54.068610+00:00 victim sshd[70]: Invalid user enum26 from 172.28.2.254 port 53524
+2026-12-24T17:53:54.076121+00:00 victim sshd[70]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-24T17:53:54.076146+00:00 victim sshd[70]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=172.28.2.254 
+2026-12-24T17:53:54.120886+00:00 victim sshd[72]: Invalid user enum27 from 172.28.2.254 port 53528
+2026-12-24T17:53:54.126474+00:00 victim sshd[72]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-24T17:53:54.126501+00:00 victim sshd[72]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=172.28.2.254 
+2026-12-24T17:53:54.149660+00:00 victim sshd[68]: Failed password for invalid user enum25 from 172.28.2.254 port 53518 ssh2
+2026-12-24T17:53:54.291661+00:00 victim sshd[66]: Received disconnect from 172.28.2.254 port 53502:11: Bye Bye [preauth]
+2026-12-24T17:53:54.291734+00:00 victim sshd[66]: Disconnected from invalid user enum24 172.28.2.254 port 53502 [preauth]
+2026-12-24T17:53:54.360773+00:00 victim sshd[74]: Invalid user enum28 from 172.28.2.254 port 57388
+2026-12-24T17:53:54.367763+00:00 victim sshd[74]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-24T17:53:54.367790+00:00 victim sshd[74]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=172.28.2.254 
+2026-12-24T17:53:55.329735+00:00 victim sshd[68]: Received disconnect from 172.28.2.254 port 53518:11: Bye Bye [preauth]
+2026-12-24T17:53:55.329791+00:00 victim sshd[68]: Disconnected from invalid user enum25 172.28.2.254 port 53518 [preauth]
+2026-12-24T17:53:55.396603+00:00 victim sshd[76]: Invalid user enum29 from 172.28.2.254 port 57398
+2026-12-24T17:53:55.401260+00:00 victim sshd[76]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-24T17:53:55.401292+00:00 victim sshd[76]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=172.28.2.254 
+2026-12-24T17:53:56.258663+00:00 victim sshd[70]: Failed password for invalid user enum26 from 172.28.2.254 port 53524 ssh2
+2026-12-24T17:53:56.309126+00:00 victim sshd[72]: Failed password for invalid user enum27 from 172.28.2.254 port 53528 ssh2
+2026-12-24T17:53:56.550597+00:00 victim sshd[74]: Failed password for invalid user enum28 from 172.28.2.254 port 57388 ssh2
+2026-12-24T17:53:57.056750+00:00 victim sshd[76]: Failed password for invalid user enum29 from 172.28.2.254 port 57398 ssh2
+2026-12-24T17:53:57.090178+00:00 victim sshd[72]: Received disconnect from 172.28.2.254 port 53528:11: Bye Bye [preauth]
+2026-12-24T17:53:57.090237+00:00 victim sshd[72]: Disconnected from invalid user enum27 172.28.2.254 port 53528 [preauth]
+2026-12-24T17:53:57.158294+00:00 victim sshd[78]: Invalid user enum30 from 172.28.2.254 port 57402
+2026-12-24T17:53:57.164204+00:00 victim sshd[78]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-24T17:53:57.164235+00:00 victim sshd[78]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=172.28.2.254 
+2026-12-24T17:53:58.129182+00:00 victim sshd[70]: Connection closed by invalid user enum26 172.28.2.254 port 53524 [preauth]
+2026-12-24T17:53:58.132544+00:00 victim sshd[76]: Connection closed by invalid user enum29 172.28.2.254 port 57398 [preauth]
+2026-12-24T17:53:58.191701+00:00 victim sshd[74]: Connection closed by invalid user enum28 172.28.2.254 port 57388 [preauth]
+2026-12-24T17:53:59.426927+00:00 victim sshd[78]: Failed password for invalid user enum30 from 172.28.2.254 port 57402 ssh2
+2026-12-24T17:54:00.720443+00:00 victim sshd[78]: Connection closed by invalid user enum30 172.28.2.254 port 57402 [preauth]
