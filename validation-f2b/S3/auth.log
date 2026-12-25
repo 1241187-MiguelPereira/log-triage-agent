@@ -1,0 +1,30 @@
+2026-12-24T22:00:34.270357+00:00 victim sshd[1]: Server listening on 0.0.0.0 port 22.
+2026-12-24T22:00:34.270400+00:00 victim sshd[1]: Server listening on :: port 22.
+2026-12-24T22:02:13.086350+00:00 victim sshd[63]: Accepted password for user01 from 172.28.2.254 port 45332 ssh2
+2026-12-24T22:02:13.089380+00:00 victim sshd[63]: pam_unix(sshd:session): session opened for user user01(uid=1002) by (uid=0)
+2026-12-24T22:02:13.096494+00:00 victim sshd[63]: pam_env(sshd:session): deprecated reading of user environment enabled
+2026-12-24T22:02:13.096543+00:00 victim sshd[63]: pam_env(sshd:session): Unable to open env file: /etc/default/locale: No such file or directory
+2026-12-24T22:02:16.281457+00:00 victim sshd[74]: Received disconnect from 172.28.2.254 port 59216:11: Bye Bye [preauth]
+2026-12-24T22:02:16.281499+00:00 victim sshd[74]: Disconnected from authenticating user root 172.28.2.254 port 59216 [preauth]
+2026-12-24T22:02:16.572530+00:00 victim sshd[76]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=172.28.2.254  user=root
+2026-12-24T22:02:18.873939+00:00 victim sshd[76]: Failed password for root from 172.28.2.254 port 59220 ssh2
+2026-12-24T22:02:20.671575+00:00 victim sshd[76]: Connection closed by authenticating user root 172.28.2.254 port 59220 [preauth]
+2026-12-24T22:02:28.049521+00:00 victim sshd[78]: Received disconnect from 172.28.2.254 port 50914:11: Bye Bye [preauth]
+2026-12-24T22:02:28.049569+00:00 victim sshd[78]: Disconnected from authenticating user root 172.28.2.254 port 50914 [preauth]
+2026-12-24T22:02:28.342461+00:00 victim sshd[80]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=172.28.2.254  user=root
+2026-12-24T22:02:30.959813+00:00 victim sshd[80]: Failed password for root from 172.28.2.254 port 50916 ssh2
+2026-12-24T22:02:32.441540+00:00 victim sshd[80]: Connection closed by authenticating user root 172.28.2.254 port 50916 [preauth]
+2026-12-24T22:02:39.834476+00:00 victim sshd[82]: Received disconnect from 172.28.2.254 port 54006:11: Bye Bye [preauth]
+2026-12-24T22:02:39.834529+00:00 victim sshd[82]: Disconnected from authenticating user root 172.28.2.254 port 54006 [preauth]
+2026-12-24T22:02:40.125401+00:00 victim sshd[84]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=172.28.2.254  user=root
+2026-12-24T22:02:42.721984+00:00 victim sshd[84]: Failed password for root from 172.28.2.254 port 54010 ssh2
+2026-12-24T22:02:44.224046+00:00 victim sshd[84]: Connection closed by authenticating user root 172.28.2.254 port 54010 [preauth]
+2026-12-24T22:02:51.623589+00:00 victim sshd[86]: Received disconnect from 172.28.2.254 port 42300:11: Bye Bye [preauth]
+2026-12-24T22:02:51.623643+00:00 victim sshd[86]: Disconnected from authenticating user root 172.28.2.254 port 42300 [preauth]
+2026-12-24T22:02:51.913979+00:00 victim sshd[88]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=172.28.2.254  user=root
+2026-12-24T22:02:54.019772+00:00 victim sshd[88]: Failed password for root from 172.28.2.254 port 42312 ssh2
+2026-12-24T22:02:56.012996+00:00 victim sshd[88]: Connection closed by authenticating user root 172.28.2.254 port 42312 [preauth]
+2026-12-24T22:03:03.384070+00:00 victim sshd[90]: Received disconnect from 172.28.2.254 port 54212:11: Bye Bye [preauth]
+2026-12-24T22:03:03.384110+00:00 victim sshd[90]: Disconnected from authenticating user root 172.28.2.254 port 54212 [preauth]
+2026-12-24T22:03:03.675383+00:00 victim sshd[92]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=172.28.2.254  user=root
+2026-12-24T22:03:06.097014+00:00 victim sshd[92]: Failed password for root from 172.28.2.254 port 54222 ssh2

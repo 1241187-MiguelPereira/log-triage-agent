@@ -1,0 +1,12 @@
+Linux victim 7.3.8-200.fc44.x86_64 #1 SMP PREEMPT_DYNAMIC Sun Dec  6 18:00:04 UTC 2026 x86_64
+
+The programs included with the Debian GNU/Linux system are free software;
+the exact distribution terms for each program are described in the
+individual files in /usr/share/doc/*/copyright.
+
+Debian GNU/Linux comes with ABSOLUTELY NO WARRANTY, to the extent
+permitted by applicable law.
+echo BEFORE_BAN $(date -u +%Y-%m-%dT%H:%M:%S.%3NZ)
+user01@victim:~$ echo BEFORE_BAN $(date -u +%Y-%m-%dT%H:%M:%S.%3NZ)
+BEFORE_BAN 2026-12-24T22:02:13.159Z
+user01@victim:~$ EXIT_CODE=255 ENDED_AT=2026-12-24T22:03:47.

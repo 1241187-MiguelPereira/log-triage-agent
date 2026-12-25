@@ -1,0 +1,31 @@
+2026-12-24T22:08:02.127030+00:00 victim sshd[1]: Server listening on 0.0.0.0 port 22.
+2026-12-24T22:08:02.127073+00:00 victim sshd[1]: Server listening on :: port 22.
+2026-12-24T22:08:07.707339+00:00 victim sshd[39]: Accepted password for user01 from 172.28.2.254 port 47100 ssh2
+2026-12-24T22:08:07.710214+00:00 victim sshd[39]: pam_unix(sshd:session): session opened for user user01(uid=1002) by (uid=0)
+2026-12-24T22:08:07.717185+00:00 victim sshd[39]: pam_env(sshd:session): deprecated reading of user environment enabled
+2026-12-24T22:08:07.717234+00:00 victim sshd[39]: pam_env(sshd:session): Unable to open env file: /etc/default/locale: No such file or directory
+2026-12-24T22:08:07.767323+00:00 victim sshd[45]: Received disconnect from 172.28.2.254 port 47100:11: disconnected by user
+2026-12-24T22:08:07.767576+00:00 victim sshd[45]: Disconnected from user user01 172.28.2.254 port 47100
+2026-12-24T22:08:07.768217+00:00 victim sshd[39]: pam_unix(sshd:session): session closed for user user01
+2026-12-24T22:08:08.302221+00:00 victim sshd[47]: Accepted password for user02 from 172.28.2.254 port 47104 ssh2
+2026-12-24T22:08:08.305758+00:00 victim sshd[47]: pam_unix(sshd:session): session opened for user user02(uid=1003) by (uid=0)
+2026-12-24T22:08:08.313055+00:00 victim sshd[47]: pam_env(sshd:session): deprecated reading of user environment enabled
+2026-12-24T22:08:08.313086+00:00 victim sshd[47]: pam_env(sshd:session): Unable to open env file: /etc/default/locale: No such file or directory
+2026-12-24T22:08:08.363196+00:00 victim sshd[53]: Received disconnect from 172.28.2.254 port 47104:11: disconnected by user
+2026-12-24T22:08:08.363425+00:00 victim sshd[53]: Disconnected from user user02 172.28.2.254 port 47104
+2026-12-24T22:08:08.363990+00:00 victim sshd[47]: pam_unix(sshd:session): session closed for user user02
+2026-12-24T22:08:08.881978+00:00 victim sshd[55]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=172.28.2.254  user=targetuser
+2026-12-24T22:08:11.172995+00:00 victim sshd[55]: Failed password for targetuser from 172.28.2.254 port 44186 ssh2
+2026-12-24T22:08:11.817165+00:00 victim sshd[55]: Connection closed by authenticating user targetuser 172.28.2.254 port 44186 [preauth]
+2026-12-24T22:08:12.360846+00:00 victim sshd[57]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=172.28.2.254  user=targetuser
+2026-12-24T22:08:14.200592+00:00 victim sshd[57]: Failed password for targetuser from 172.28.2.254 port 56728 ssh2
+2026-12-24T22:08:15.295081+00:00 victim sshd[57]: Connection closed by authenticating user targetuser 172.28.2.254 port 56728 [preauth]
+2026-12-24T22:08:15.799473+00:00 victim sshd[59]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=172.28.2.254  user=targetuser
+2026-12-24T22:08:17.719002+00:00 victim sshd[59]: Failed password for targetuser from 172.28.2.254 port 56734 ssh2
+2026-12-24T22:08:18.737976+00:00 victim sshd[59]: Connection closed by authenticating user targetuser 172.28.2.254 port 56734 [preauth]
+2026-12-24T22:08:19.255610+00:00 victim sshd[61]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=172.28.2.254  user=targetuser
+2026-12-24T22:08:21.390812+00:00 victim sshd[61]: Failed password for targetuser from 172.28.2.254 port 56742 ssh2
+2026-12-24T22:08:22.192781+00:00 victim sshd[61]: Connection closed by authenticating user targetuser 172.28.2.254 port 56742 [preauth]
+2026-12-24T22:08:22.754502+00:00 victim sshd[63]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=172.28.2.254  user=targetuser
+2026-12-24T22:08:25.300791+00:00 victim sshd[63]: Failed password for targetuser from 172.28.2.254 port 58036 ssh2
+2026-12-24T22:08:25.673562+00:00 victim sshd[63]: Connection closed by authenticating user targetuser 172.28.2.254 port 58036 [preauth]

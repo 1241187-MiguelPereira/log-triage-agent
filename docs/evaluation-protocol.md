@@ -135,6 +135,22 @@ All policies are evaluated offline via a **strictly causal** event-stream replay
 4. Open-session test (real runs only): keep one legitimate SSH session open before the attack, trigger the ban, and record whether the session survives. This depends on the firewall rule order and is not assumed.
 5. Stop-loss: at most 60 to 90 minutes to get real blocking working inside the containers. If it does not work, document the obstacle and continue with the baseline calibrated from the real configuration and `fail2ban-regex`.
 
+### Live `fail2ban` Validation Results (`2026-12-24` / `2026-12-25`)
+
+Executed in a disposable `ssh-lab-victim-f2b` container (`Fail2Ban v1.0.2`, `iptables v1.8.9 (nf_tables)`, `NET_ADMIN`, `ignoreip =`, `maxretry = 5`, `findtime = 600s`, `bantime = 600s`, `logpath = /var/log/ssh/auth.log`, `backend = polling`, `banaction = iptables-multiport`). `t_model` denotes the UTC timestamp of the 5th hit in `auth.log` under the `FailureHitCounter` rule (not a separate CLI replay run); `t_f2b` denotes `NOTICE [sshd] Ban 172.28.2.254` in `fail2ban.log`.
+
+| Scenario | $t_{\text{model}}$ (5th hit in `auth.log`) | $t_{\text{f2b}}$ (`NOTICE Ban`) | $\Delta t = t_{\text{f2b}} - t_{\text{model}}$ | Tolerance ($\le 2.0\text{ s}$) | Key Runtime Observation |
+| :--- | :--- | :--- | :---: | :---: | :--- |
+| **S3** | `2026-12-24T22:03:06.097014+00:00` | `2026-12-24 22:03:06,475` | `+0.378 s` | PASS | Post-failure #5 `user02` login blocked (`rc=255`); attempts #6–#7 never reached `sshd`; pre-existing `user01` session dropped (`EXIT_CODE=255`, no `AFTER_BAN`). |
+| **S7** | `2026-12-24T22:08:25.300791+00:00` | `2026-12-24 22:08:26,019` | `+0.718 s` | PASS | Pre-ban `user01`–`user02` succeeded (`rc=0`); post-ban `user03`–`user06` all failed (`rc=255`). |
+| **S8** | `2026-12-25T11:06:57.423968+00:00` | `2026-12-25 11:06:57,682` | `+0.258 s` | PASS | Wave 2 (`user03`–`user06`, `user09`, `user10`) all failed (`rc=255`); `Unban` fired at `11:16:57,134` (`599.452 s` later). |
+
+Additional findings and caveats (raw artefacts in `validation-f2b/{S3,S7,S8}/`):
+
+- **Open-session termination (S3):** default `iptables-multiport` inserts `-A INPUT -p tcp -m multiport --dports 22 -j f2b-sshd` without `conntrack --ctstate NEW`, so established SSH sessions are also rejected after the ban (keepalive/traffic dropped). In S3 `open-session.log`, `ENDED_AT=2026-12-24T22:03:47.` was truncated and reflects the client subshell finishing `sleep 95` rather than the exact drop instant.
+- **Invalid-user double counting (S8):** `fail2ban-regex` matched `7` lines (`Invalid user` + `Failed password for invalid user` counted separately for `uesr09` and `uesr10`, plus `user07` once and `user08` twice), confirming exact parity with `FailureHitCounter.isFailureHit`.
+- **Parallel burst race & helper caveat (S8):** `user07` logged `Accepted password` at `11:06:57.724` (42 ms after `NOTICE Ban`, session closed server-side at `11:18:43`, client `rc=255`), and `user08` logged a second failure at `11:07:00.117` (`Currently failed: 1`). Wave 1 client exit code `rc=0` for `uesr09`, `uesr10`, and `user08` is an `expect` `catch {close}` artifact on timeout; only `user01`, `user02`, and `user07` have `Accepted password` entries in `auth.log`.
+
 ## 10. Metrics
 
 Always report both sides: a policy that never acts has zero collateral damage and zero protection.
@@ -197,3 +213,4 @@ Attacks are run only against the project's own containers on an isolated interna
 | 2026-12-06 | 0.6 | Lock in causal policy evaluation contract (`timestamp <= t` with `UnblockIpAction`), `P1b` parameters (`maxretry = 12, findtime = 600s, bantime = 300s`), deterministic `P2` priority rules (`COMPROMISE_RISK` vs `MIXED_IP` vs `CLEAR_ATTACK`), and quantitative `S1`/`S3` + isolated `server_net` `S5` definitions | Resolved all architectural and parameter ambiguities before implementing the Java parser and policy engine in TDD |
 | 2026-12-06 | 1.0 | Fix `P1b` off-by-one description (3 vs 4 users), define exact ban-timestamp comparison (`t_f2b` vs `t_model`) for `±2.0 s` validation, add `MIXED_IP` evasion limit, scope concurrency sweep to `S1`/`S2`, and freeze as `protocol-v1.0` | Final pre-freeze review fixes before lab scenario automation and Java parser TDD implementation |
 | 2026-12-24 | 1.0.2 | Update `S4` pacing from `130 s` to `160 s` (6 attempts total) and specify 2-wave parallel execution for `S8` | Arithmetic fix prior to data collection: 5 attempts span 4 intervals (`4 * 130 s = 520 s <= 600 s` fails to evade `findtime = 600s`, while `4 * 160 s = 640 s > 600 s` achieves true evasion); 2 waves in `S8` test real concurrency and post-ban arrivals without altering policy thresholds |
+| 2026-12-25 | 1.0.3 | Append Section 9 live `fail2ban` validation results (`S3`, `S7`, `S8`) and note explicit `backend = polling` | Records real blocking/open-session/timing evidence (`+0.378 s`, `+0.718 s`, `+0.258 s`, all `<= 2.0 s`), documents `iptables-multiport` dropping established sessions, and notes the `backend = polling` deviation from Section 9's `backend = auto` |

@@ -25,3 +25,6 @@ lab/output/*.log
 !results/
 !results/*/
 !results/**/auth.log
+
+# Track live fail2ban validation logs
+!validation-f2b/**/*.log
